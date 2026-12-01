@@ -24,6 +24,10 @@ de ce qu'ils remplacent dans `remplacements.json`. Rien à recompiler : on recha
 - Options d'une entrée : `"echelle": 2`, `"decalage": [x, y, z]` (en cases, axes de Blender), `"rotation": 90` (degrés
   autour de la verticale), `"eclairage": true` (garder les matériaux de Blender avec la lumière ; par défaut le modèle
   est rendu sans lumière, comme sur DS : seule compte la couleur de base et sa texture).
+- `"portes": [24, 25, …]` (à la racine du fichier) : portes du jeu (numéros de bâtiments) enlevées quand elles sont
+  dans l'emprise d'un bâtiment remplacé, pour un bâtiment fait à la main qui a déjà sa porte.
+- Avec le rendu remake, un bâtiment remplacé porte et reçoit les ombres comme ceux du jeu (`"ombre": false` pour
+  l'éviter).
 - `moteur.html?sansmodeles` montre le jeu sans les remplacements (pour comparer).
 
 ## Conventions dans Blender

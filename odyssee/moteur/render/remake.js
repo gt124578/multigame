@@ -1,4 +1,4 @@
-// odyssee/moteur/render/remake.js — essai « remake » du rendu (seulement avec ?remake dans l'adresse) :
+// odyssee/moteur/render/remake.js — essai « remake » du rendu (d'office sur la branche remake-gen4, ?remake=0 pour le couper) :
 //   1. une lumière de direction fixe (du nord-ouest, comme les tuiles de Pokémon) : chaque arbre, bâtiment, rebord
 //      porte une ombre douce et teintée sur le sol ;
 //   2. le vent : les arbres ondulent, des rafales passent sur les hautes herbes, des ombres de nuages glissent.
@@ -8,7 +8,8 @@ import { peindreSol } from './sol-gen4.js';
 import * as THREE from 'three';
 import { GLTFLoader } from '../../../shared/vendor/three/GLTFLoader.js';
 
-export const REMAKE_ACTIF = typeof location !== 'undefined' && new URLSearchParams(location.search).has('remake');
+// branche remake-gen4 : le rendu remake est là d'office (?remake=0 pour revenir au rendu d'avant)
+export const REMAKE_ACTIF = typeof location !== 'undefined' && new URLSearchParams(location.search).get('remake') !== '0';
 
 /** réglages (le labo peut les changer à chaud) */
 export const R = {

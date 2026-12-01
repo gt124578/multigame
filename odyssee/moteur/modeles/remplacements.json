@@ -1,12 +1,594 @@
 {
   "_aide": "Modèles faits à la main (Blender → glTF .glb) à la place de ceux du jeu. Mettre les .glb dans ce dossier et les déclarer ci-dessous (exemples dans LISEZMOI.md). Une clé qui commence par « _ » est ignorée.",
+  "_remake-gen4": "Bâtiments d'Odyssée (scripts ODY_batiments / ODY_village1 / ODY_village2 du .blend de Gab, cuits par modeles/batiments/LISEZMOI.md). Les n° 20–23 et 40 sont faits au gabarit exact du jeu ; les autres maisons sont mises à l'échelle et décalées pour que leur porte tombe sur la porte du jeu. Ce qui n'est pas listé garde le modèle du jeu en attendant.",
   "cartes": {
     "_exemple": "NEW_BARK ou un numéro de carte (labo, F3) → \"new_bark.glb\" ou { \"fichier\": \"…\", \"garderBatiments\": true }"
   },
   "batiments": {
     "_exemple": "numéro du bâtiment (labo : bâtiment le plus proche) → \"maison.glb\" ; dans une pièce : \"meuble:12\"",
-    "20": "essai/maison_heros.glb"
+    "1": {
+      "fichier": "batiments/Boutique.glb",
+      "echelle": 0.68,
+      "decalage": [
+        -0.558,
+        1.361,
+        0
+      ],
+      "_jeu": "en_fs"
+    },
+    "2": "batiments/Centre_soins.glb",
+    "11": {
+      "fichier": "batiments/Chaumiere.glb",
+      "echelle": 0.943,
+      "decalage": [
+        -0.032,
+        0.256,
+        0
+      ],
+      "_jeu": "en_h01a"
+    },
+    "12": {
+      "fichier": "batiments/Maison_verte.glb",
+      "echelle": 0.79,
+      "decalage": [
+        -0.5,
+        0.517,
+        0
+      ],
+      "_jeu": "en_h01b"
+    },
+    "20": "batiments/Maison_joueur.glb",
+    "21": "batiments/Labo.glb",
+    "22": "batiments/Maison_A.glb",
+    "23": "batiments/Maison_B.glb",
+    "29": {
+      "fichier": "batiments/Panneau_poteau.glb",
+      "echelle": 1.0,
+      "decalage": [
+        0.03,
+        -0.255,
+        0
+      ],
+      "_jeu": "board_a"
+    },
+    "30": {
+      "fichier": "batiments/Panneau_poteau.glb",
+      "echelle": 1.138,
+      "decalage": [
+        0.0,
+        -0.125,
+        0
+      ],
+      "_jeu": "board_b"
+    },
+    "31": {
+      "fichier": "batiments/Panneau_poteau.glb",
+      "echelle": 0.862,
+      "decalage": [
+        0.035,
+        0.065,
+        0
+      ],
+      "_jeu": "board_c"
+    },
+    "32": {
+      "fichier": "batiments/Panneau_affichage.glb",
+      "echelle": 0.75,
+      "decalage": [
+        0.0,
+        -0.03,
+        0
+      ],
+      "_jeu": "board_d"
+    },
+    "33": {
+      "fichier": "batiments/Panneau_poteau.glb",
+      "echelle": 1.15,
+      "decalage": [
+        0.0,
+        -0.03,
+        0
+      ],
+      "_jeu": "board_e"
+    },
+    "34": {
+      "fichier": "batiments/Panneau_poteau.glb",
+      "echelle": 1.048,
+      "decalage": [
+        0.0,
+        -0.075,
+        0
+      ],
+      "_jeu": "board_f"
+    },
+    "37": {
+      "fichier": "batiments/Maison_colombage.glb",
+      "echelle": 0.714,
+      "decalage": [
+        -0.5,
+        0.595,
+        0
+      ],
+      "_jeu": "yo_h01"
+    },
+    "38": {
+      "fichier": "batiments/Maison_bleue.glb",
+      "echelle": 0.766,
+      "decalage": [
+        -1.041,
+        0.491,
+        0
+      ],
+      "_jeu": "yo_h02"
+    },
+    "39": {
+      "fichier": "batiments/Boutique.glb",
+      "echelle": 0.68,
+      "decalage": [
+        -0.558,
+        1.361,
+        0
+      ],
+      "_jeu": "fs"
+    },
+    "40": "batiments/Centre_soins.glb",
+    "41": {
+      "fichier": "batiments/Maison_ronde.glb",
+      "echelle": 0.744,
+      "decalage": [
+        -0.512,
+        0.511,
+        0
+      ],
+      "_jeu": "kn_h01"
+    },
+    "46": {
+      "fichier": "batiments/Chaumiere.glb",
+      "echelle": 1.0,
+      "decalage": [
+        -0.028,
+        0.409,
+        0
+      ],
+      "_jeu": "hw_h01"
+    },
+    "47": {
+      "fichier": "batiments/Maison_A.glb",
+      "echelle": 1.0,
+      "decalage": [
+        -0.031,
+        -0.01,
+        0
+      ],
+      "_jeu": "hw_h02"
+    },
+    "53": {
+      "fichier": "batiments/Maison_B.glb",
+      "echelle": 1.0,
+      "decalage": [
+        0.005,
+        -0.003,
+        0
+      ],
+      "_jeu": "r30_h01"
+    },
+    "56": {
+      "fichier": "batiments/Maison_verte.glb",
+      "echelle": 0.854,
+      "decalage": [
+        -0.533,
+        0.557,
+        0
+      ],
+      "_jeu": "kk_h01"
+    },
+    "62": "batiments/Centre_soins.glb",
+    "63": {
+      "fichier": "batiments/Boutique.glb",
+      "echelle": 0.68,
+      "decalage": [
+        -0.558,
+        1.361,
+        0
+      ],
+      "_jeu": "kk_fs"
+    },
+    "81": {
+      "fichier": "batiments/Maison_A.glb",
+      "echelle": 0.847,
+      "decalage": [
+        -0.025,
+        -0.037,
+        0
+      ],
+      "_jeu": "ko_h01"
+    },
+    "82": {
+      "fichier": "batiments/Maison_parisienne.glb",
+      "echelle": 0.955,
+      "decalage": [
+        0.092,
+        0.634,
+        0
+      ],
+      "_jeu": "ko_h02"
+    },
+    "83": {
+      "fichier": "batiments/Maison_parisienne_2.glb",
+      "echelle": 0.96,
+      "decalage": [
+        -0.5,
+        0.651,
+        0
+      ],
+      "_jeu": "ko_h03"
+    },
+    "101": {
+      "fichier": "batiments/Maison_parisienne_2.glb",
+      "echelle": 0.96,
+      "decalage": [
+        -0.5,
+        0.651,
+        0
+      ],
+      "_jeu": "ko_h03x"
+    },
+    "102": {
+      "fichier": "batiments/Maison_bleue.glb",
+      "echelle": 0.756,
+      "decalage": [
+        -1.034,
+        0.473,
+        0
+      ],
+      "_jeu": "tn_h01"
+    },
+    "104": {
+      "fichier": "batiments/Maison_colombage.glb",
+      "echelle": 0.711,
+      "decalage": [
+        -0.505,
+        0.6,
+        0
+      ],
+      "_jeu": "tn_pharmacy"
+    },
+    "105": {
+      "fichier": "batiments/Maison_parisienne.glb",
+      "echelle": 0.977,
+      "decalage": [
+        0.101,
+        0.692,
+        0
+      ],
+      "_jeu": "tn_photo"
+    },
+    "109": {
+      "fichier": "batiments/Maison_ronde.glb",
+      "echelle": 0.739,
+      "decalage": [
+        -0.538,
+        0.799,
+        0
+      ],
+      "_jeu": "as_h01"
+    },
+    "132": {
+      "fichier": "batiments/Maison_verte.glb",
+      "echelle": 0.813,
+      "decalage": [
+        -0.514,
+        0.552,
+        0
+      ],
+      "_jeu": "fu_h01"
+    },
+    "134": {
+      "fichier": "batiments/Chaumiere.glb",
+      "echelle": 0.997,
+      "decalage": [
+        0.008,
+        0.436,
+        0
+      ],
+      "_jeu": "ch_h01"
+    },
+    "215": {
+      "fichier": "batiments/Maison_colombage.glb",
+      "echelle": 0.728,
+      "decalage": [
+        -0.5,
+        0.575,
+        0
+      ],
+      "_jeu": "kbc_h01"
+    },
+    "216": {
+      "fichier": "batiments/Maison_bleue.glb",
+      "echelle": 0.735,
+      "decalage": [
+        -1.014,
+        0.411,
+        0
+      ],
+      "_jeu": "kbc_h02"
+    },
+    "236": {
+      "fichier": "batiments/Maison_parisienne.glb",
+      "echelle": 1.0,
+      "decalage": [
+        0.12,
+        0.71,
+        0
+      ],
+      "_jeu": "ta_h01"
+    },
+    "237": {
+      "fichier": "batiments/Maison_parisienne_2.glb",
+      "echelle": 0.77,
+      "decalage": [
+        -0.5,
+        0.325,
+        0
+      ],
+      "_jeu": "ta_h02"
+    },
+    "238": {
+      "fichier": "batiments/Maison_parisienne_2.glb",
+      "echelle": 1.0,
+      "decalage": [
+        -0.5,
+        0.72,
+        0
+      ],
+      "_jeu": "ta_h03"
+    },
+    "251": {
+      "fichier": "batiments/Maison_A.glb",
+      "echelle": 1.0,
+      "decalage": [
+        -0.005,
+        0.021,
+        0
+      ],
+      "_jeu": "ybc_h01"
+    },
+    "252": {
+      "fichier": "batiments/Maison_B.glb",
+      "echelle": 1.0,
+      "decalage": [
+        0.0,
+        0.0,
+        0
+      ],
+      "_jeu": "ybc_h02"
+    },
+    "253": {
+      "fichier": "batiments/Maison_bleue.glb",
+      "echelle": 0.735,
+      "decalage": [
+        -1.014,
+        0.411,
+        0
+      ],
+      "_jeu": "ybc_h03"
+    },
+    "254": {
+      "fichier": "batiments/Maison_parisienne_2.glb",
+      "echelle": 0.992,
+      "decalage": [
+        -0.5,
+        0.707,
+        0
+      ],
+      "_jeu": "ybc_h04"
+    },
+    "272": {
+      "fichier": "batiments/Maison_ronde.glb",
+      "echelle": 0.707,
+      "decalage": [
+        -0.506,
+        0.567,
+        0
+      ],
+      "_jeu": "bf_h01"
+    },
+    "275": {
+      "fichier": "batiments/Chaumiere.glb",
+      "echelle": 1.0,
+      "decalage": [
+        0.503,
+        -0.196,
+        0
+      ],
+      "_jeu": "tafl04_h01"
+    },
+    "276": {
+      "fichier": "batiments/Maison_verte.glb",
+      "echelle": 0.743,
+      "decalage": [
+        -0.502,
+        0.542,
+        0
+      ],
+      "_jeu": "ha_h01a"
+    },
+    "277": {
+      "fichier": "batiments/Maison_colombage.glb",
+      "echelle": 0.68,
+      "decalage": [
+        -0.5,
+        0.51,
+        0
+      ],
+      "_jeu": "ha_h01b"
+    },
+    "279": {
+      "fichier": "batiments/Maison_ronde.glb",
+      "echelle": 0.732,
+      "decalage": [
+        -0.5,
+        0.529,
+        0
+      ],
+      "_jeu": "misaki_h01"
+    },
+    "280": {
+      "fichier": "batiments/Maison_B.glb",
+      "echelle": 0.919,
+      "decalage": [
+        0.023,
+        0.034,
+        0
+      ],
+      "_jeu": "si_h01"
+    },
+    "292": {
+      "fichier": "batiments/Maison_bleue.glb",
+      "echelle": 0.745,
+      "decalage": [
+        -1.026,
+        0.451,
+        0
+      ],
+      "_jeu": "nbc_h01"
+    },
+    "297": {
+      "fichier": "batiments/Maison_colombage.glb",
+      "echelle": 0.781,
+      "decalage": [
+        -0.5,
+        0.473,
+        0
+      ],
+      "_jeu": "sk_h01"
+    },
+    "298": {
+      "fichier": "batiments/Maison_verte.glb",
+      "echelle": 0.857,
+      "decalage": [
+        -0.5,
+        0.645,
+        0
+      ],
+      "_jeu": "sk_h02"
+    },
+    "299": {
+      "fichier": "batiments/Chaumiere.glb",
+      "echelle": 1.0,
+      "decalage": [
+        0.0,
+        0.16,
+        0
+      ],
+      "_jeu": "sk_h03"
+    },
+    "312": {
+      "fichier": "batiments/Maison_joueur.glb",
+      "echelle": 1.0,
+      "decalage": [
+        0.0,
+        -0.129,
+        0
+      ],
+      "_jeu": "mst_grh"
+    },
+    "313": {
+      "fichier": "batiments/Maison_joueur.glb",
+      "echelle": 1.0,
+      "decalage": [
+        0.0,
+        -0.129,
+        0
+      ],
+      "_jeu": "mst_rdh"
+    },
+    "314": {
+      "fichier": "batiments/Labo_observatoire.glb",
+      "echelle": 0.715,
+      "decalage": [
+        0.0,
+        0.476,
+        0
+      ],
+      "_jeu": "mst_okl"
+    },
+    "315": {
+      "fichier": "batiments/Maison_A.glb",
+      "echelle": 1.0,
+      "decalage": [
+        -0.011,
+        0.053,
+        0
+      ],
+      "_jeu": "to_h01"
+    },
+    "316": {
+      "fichier": "batiments/Maison_B.glb",
+      "echelle": 1.0,
+      "decalage": [
+        0.0,
+        0.0,
+        0
+      ],
+      "_jeu": "to_h02"
+    },
+    "335": {
+      "fichier": "batiments/Maison_bleue.glb",
+      "echelle": 0.756,
+      "decalage": [
+        -1.039,
+        -0.027,
+        0
+      ],
+      "_jeu": "sinto_h01"
+    }
   },
+  "portes": [
+    13,
+    14,
+    15,
+    17,
+    24,
+    25,
+    26,
+    50,
+    57,
+    60,
+    61,
+    91,
+    92,
+    94,
+    103,
+    114,
+    116,
+    120,
+    133,
+    135,
+    150,
+    151,
+    164,
+    166,
+    221,
+    222,
+    225,
+    259,
+    260,
+    261,
+    273,
+    274,
+    286,
+    287,
+    288,
+    289,
+    301,
+    306,
+    307,
+    310,
+    311,
+    336
+  ],
+  "_portes": "portes du jeu (numéros) enlevées quand elles sont dans l'emprise d'un bâtiment remplacé : il a déjà la sienne",
   "personnages": {
     "_exemple": "nom de la planche (player_m, player_f, mm:ROCK…) → \"luth.glb\" (clips : repos, marche, course, velo, surf)"
   },

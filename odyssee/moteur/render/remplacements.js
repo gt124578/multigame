@@ -14,6 +14,7 @@
 // vers le sud (−Y). Les matériaux sont rendus sans lumière, comme la DS (sauf "eclairage": true).
 import * as THREE from 'three';
 import { GLTFLoader } from '../../../shared/vendor/three/GLTFLoader.js';
+import { REMAKE_ACTIF, preparer as preparerRemake } from './remake.js';
 
 const ROT = [Math.PI, 0, -Math.PI / 2, Math.PI / 2];   // haut (nord), bas (sud), gauche (ouest), droite (est)
 
@@ -31,6 +32,9 @@ export class Remplacements {
     this.cartes = norm(liste.cartes); this.batiments = norm(liste.batiments);
     this.personnages = norm(liste.personnages); this.objets = norm(liste.objets);
     this.vide = ![this.cartes, this.batiments, this.personnages, this.objets].some((t) => Object.keys(t).length);
+    // portes du jeu (numéros de bâtiments) qu'on enlève quand elles tombent dans l'emprise d'un bâtiment remplacé :
+    // le bâtiment fait à la main a déjà sa propre porte
+    this.portes = new Set((liste.portes || []).map(String));
     this.fichiers = new Map();      // fichier → { pret, gltf } (la scène lue une fois)
     this.surPret = null;            // appelé quand un fichier arrive (le rendu refait ce qui en a besoin)
     this.chargeur = new GLTFLoader();
@@ -59,6 +63,8 @@ export class Remplacements {
       if (!o.isMesh) return;
       o.userData.partage = true;     // partagés par toutes les copies : jamais libérés avec un bloc
       if (e.eclairage) return;
+      // rendu remake : le bâtiment porte une ombre et reçoit celles des autres, comme ceux du jeu
+      const fin = (m) => { if (REMAKE_ACTIF && e.ombre !== false) { o.material = m; preparerRemake(o, 'remplacement'); } };
       o.material = [].concat(o.material).map((m) => {
         const b = new THREE.MeshBasicMaterial({
           map: m.map || null, color: m.color || 0xffffff, vertexColors: !!m.vertexColors,
@@ -68,7 +74,7 @@ export class Remplacements {
         b.name = m.name;
         return b;
       });
-      if (o.material.length === 1) o.material = o.material[0];
+      if (o.material.length === 1) { o.material = o.material[0]; fin(o.material); }
     });
   }
   /**

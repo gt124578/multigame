@@ -211,12 +211,23 @@ export class Rendu {
       } else o = this.hg.carte(th);
       if (o) {
         // bâtiments refaits à la main : posés là où le jeu pose les siens
-        if (this.rem) for (const k of [...o.children]) {
-          const eb = k.userData.batiment !== undefined && this.rem.batiment(k.userData.batiment);
-          const cb = eb && this.rem.copie(eb);
-          if (!cb) continue;
-          cb.objet.position.copy(k.position); cb.objet.rotation.copy(k.rotation);
-          o.remove(k); o.add(cb.objet);
+        if (this.rem) {
+          const emprises = [];
+          o.updateMatrixWorld(true);   // la carte est encore à l'origine : emprises dans son repère
+          for (const k of [...o.children]) {
+            const eb = k.userData.batiment !== undefined && this.rem.batiment(k.userData.batiment);
+            const cb = eb && this.rem.copie(eb);
+            if (!cb) continue;
+            cb.objet.position.copy(k.position); cb.objet.rotation.copy(k.rotation);
+            // emprise au sol du bâtiment du jeu (dans le repère de la carte), un peu élargie : ses portes y sont
+            k.updateMatrix(); const bx = new THREE.Box3().setFromObject(k); bx.expandByScalar(0.35); emprises.push(bx);
+            o.remove(k); o.add(cb.objet);
+          }
+          // les portes du jeu posées devant un bâtiment remplacé disparaissent (il a les siennes)
+          if (emprises.length && this.rem.portes.size) for (const k of [...o.children]) {
+            if (!this.rem.portes.has(String(k.userData.batiment))) continue;
+            if (emprises.some((bx) => bx.containsPoint(k.position))) o.remove(k);
+          }
         }
         o.position.set(x0 + BLOC / 2, 0, y0 + BLOC / 2);
         g.add(o);

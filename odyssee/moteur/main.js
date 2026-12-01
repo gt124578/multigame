@@ -8,6 +8,7 @@
 //   ?demo               la petite zone d'essai au lieu du jeu
 //   ?pret=URL           autre copie des fichiers de la décompilation
 //   ?labo               le labo : tous les lieux (téléportation, revue), rencontres, dresseurs, combats, murs, équipe
+//                       (branche remake-gen4 : le labo et le rendu remake sont là d'office ; ?labo=0, ?remake=0 pour les couper)
 //   ?vitesse=2          le jeu va deux fois plus vite (touche T : ×1 / ×2, Maj + T : ×4)
 import { Terrain } from './engine/terrain.js';
 import { PAS_PAR_SECONDE } from './engine/const.js';
@@ -23,6 +24,8 @@ import { Traducteur, messagesDe } from './render/traduction.js';
 import { Remplacements } from './render/remplacements.js';
 
 const Q = new URLSearchParams(location.search);
+// branche remake-gen4 : on arrive en mode labo / essais (?labo=0 pour jouer sans)
+const LABO = Q.get('labo') !== '0';
 const $ = (id) => document.getElementById(id);
 /** lecture d'un fichier du dépôt de la décompilation, gardée dans le cache du navigateur (adresses à commit épinglé) */
 const lireDepuis = (base) => async (c) => {
@@ -70,7 +73,7 @@ function regler(v) {
   if (repereVitesse) { repereVitesse.textContent = '⏩ ×' + v; repereVitesse.style.display = v > 1 ? 'block' : 'none'; }
   labo?.majBarre();
 }
-try { if (Q.has('labo')) combats = JSON.parse(localStorage.getItem('moteur-hgss-labo') || '{}').combats || 'jouer'; } catch { /* rien */ }
+try { if (LABO) combats = JSON.parse(localStorage.getItem('moteur-hgss-labo') || '{}').combats || 'jouer'; } catch { /* rien */ }
 const DIRS = ['haut', 'bas', 'gauche', 'droite'];
 const tenues = new Set(), ordre = [], appuis = new Set();
 let courseAuto = false, carte = null;
@@ -216,7 +219,7 @@ repereVitesse.style.cssText = 'position:absolute;right:1%;bottom:1%;font:bold 15
 $('cadre').append(repereVitesse);
 regler(vitesse);
 // ?labo : le labo (lieux, réglages d'essai)
-if (Q.has('labo') && G) {
+if (LABO && G) {
   const { Labo } = await import('./render/labo.js');
   labo = new Labo($('cote-labo'), { ecran: $('cadre'), T, R, pont, charger, vitesse: { get: () => vitesse, set: regler },
     combats: { get: () => combats, set: (c) => { combats = c; try { const o = JSON.parse(localStorage.getItem('moteur-hgss-labo') || '{}'); o.combats = c; localStorage.setItem('moteur-hgss-labo', JSON.stringify(o)); } catch { /* rien */ } } } });
