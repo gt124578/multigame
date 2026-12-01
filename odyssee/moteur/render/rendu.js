@@ -5,6 +5,7 @@ import { BLOC, MB } from '../engine/const.js';
 import { chargerTout, facade, toit, texture, PACK_HGSS } from './textures.js';
 import { Batiments3D, PRET } from './modeles3d.js';
 import { ModelesPlatine } from './platine3d.js';
+import { REMAKE_ACTIF, Remake, habiller, chargerKit } from './remake.js';
 
 /** un niveau de hauteur = trois quarts de case, comme dans Odyssée */
 export const NIV = 0.75;
@@ -74,6 +75,9 @@ export class Rendu {
     this.renderer.setClearColor(0x000000);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.scene = new THREE.Scene();
+    // essai « remake » (?remake) : ombres portées orientées, vent, ombres de nuages
+    this.remake = REMAKE_ACTIF ? new Remake(this.renderer, this.scene) : null;
+    if (this.remake) chargerKit(() => { this.refaire = true; });
     this.camera = new THREE.PerspectiveCamera(22, 4 / 3, 0.5, 600);
     this.blocs = new Map();          // indice du bloc → groupe
     this.sprites = new Map();        // objet du terrain → meshes
@@ -216,6 +220,8 @@ export class Rendu {
         }
         o.position.set(x0 + BLOC / 2, 0, y0 + BLOC / 2);
         g.add(o);
+        // route d'essai (?remake) : hautes herbes, conifères, rebords et fleurs en volume
+        if (this.remake && !c) g.add(habiller(o, M, MB, x0, y0, this.niv(), BLOC));
       }
       return g;
     }
@@ -589,6 +595,7 @@ export class Rendu {
     // comme Odyssée (et la DS) : la largeur est resserrée de sin(inclinaison), les cases sont carrées à l'écran
     if (c.carre) { this.camera.projectionMatrix.elements[0] *= Math.sin(incl); this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert(); }
     this.camera.lookAt(cible.x + sec, cible.y, cible.z);
+    this.remake?.maj(cible.x, cible.y, cible.z, temps, !!T.zone?.interieur);
     this.renderer.render(this.scene, this.camera);
   }
   infos() { const i = this.renderer.info; return { appels: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures }; }

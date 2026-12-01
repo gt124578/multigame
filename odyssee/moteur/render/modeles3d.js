@@ -3,6 +3,7 @@
 // pret/pokeheartgold (commit épinglé) : rien n'est copié ici. Sans réseau, le rendu garde ses boîtes.
 import * as THREE from 'three';
 import { lireNarc, lireNsbmd } from './nsbmd.js';
+import { REMAKE_ACTIF, preparer } from './remake.js';
 
 export const PRET = 'https://raw.githubusercontent.com/pret/pokeheartgold/8946577385ef0e3b1a29f2f56c03db20fd675cb0/';
 /** archives lues : les bâtiments du dehors et les meubles des intérieurs ; `?pret=<adresse>` pour une autre copie */
@@ -97,6 +98,8 @@ export class Batiments3D {
       const mesh = new THREE.Mesh(geo, mat);
       mesh.userData.partage = true;   // géométrie et matériau partagés par toutes les copies : jamais libérés avec un bloc
       if (m.texture === 'h_kage') mesh.renderOrder = -1;   // l'ombre au pied du bâtiment
+      mesh.userData.tex = m.texture;
+      if (REMAKE_ACTIF) preparer(mesh, m.texture || '');
       g.add(mesh);
     }
     return g;

@@ -4,7 +4,8 @@
     "_exemple": "NEW_BARK ou un numéro de carte (labo, F3) → \"new_bark.glb\" ou { \"fichier\": \"…\", \"garderBatiments\": true }"
   },
   "batiments": {
-    "_exemple": "numéro du bâtiment (labo : bâtiment le plus proche) → \"maison.glb\" ; dans une pièce : \"meuble:12\""
+    "_exemple": "numéro du bâtiment (labo : bâtiment le plus proche) → \"maison.glb\" ; dans une pièce : \"meuble:12\"",
+    "20": "essai/maison_heros.glb"
   },
   "personnages": {
     "_exemple": "nom de la planche (player_m, player_f, mm:ROCK…) → \"luth.glb\" (clips : repos, marche, course, velo, surf)"
