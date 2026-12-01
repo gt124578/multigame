@@ -162,6 +162,14 @@
       ],
       "_jeu": "hw_h02"
     },
+    "51": {
+      "fichier": "batiments/Parterre_tulipes.glb",
+      "_jeu": "yo_sp1"
+    },
+    "52": {
+      "fichier": "batiments/Jardiniere_fleurs.glb",
+      "_jeu": "yo_sp2"
+    },
     "53": {
       "fichier": "batiments/Maison_B.glb",
       "echelle": 1.0,

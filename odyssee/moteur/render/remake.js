@@ -75,7 +75,7 @@ const CACHE = /^(allpeak|egrass_|grass0\d_a$|flower0[12]$)/;   // remplacés par
  */
 export function preparer(mesh, nom = '', o = {}) {
   const mat = mesh.material, geo = mesh.geometry;
-  const sol = !o.volume && R.volume && SOL.test(nom), gen = sol && o.gen;
+  const sol = !o.volume && R.volume && (SOL.test(nom) || !!o.gen), gen = sol && o.gen, mouille = gen && o.mouille !== undefined;
   mesh.userData.rem = nom;
   const bord = sol && !gen && /_r\d?$/.test(nom) && mat.map?.image?.data ? deuxCouleurs(mat.map.image.data) : null;
   if (sol && mat.map) { const t = mat.map; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; }
@@ -167,8 +167,15 @@ export function preparer(mesh, nom = '', o = {}) {
     if (bord) { sh.uniforms.uA = { value: bord[0] }; sh.uniforms.uB = { value: bord[1] }; }
     // sol dessiné par le programme (sol-gen4.js) : une image par bloc, lue par la position dans le monde
     if (gen) { sh.uniforms.uGen = { value: gen.tex }; sh.uniforms.uGenOrg = { value: gen.org };
-      sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `diffuseColor.rgb = texture2D(uGen, (vRWP.xz - uGenOrg.xy) / uGenOrg.z).rgb; diffuseColor.a = 1.0;`)
-        .replace('#include <alphatest_fragment>', '').replace('#include <color_fragment>', '').replace('#include <common>', '#include <common>\nuniform sampler2D uGen; uniform vec3 uGenOrg;'); }
+      if (mouille) sh.uniforms.uMouille = { value: o.mouille };
+      sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `diffuseColor.rgb = texture2D(uGen, (vRWP.xz - uGenOrg.xy) / uGenOrg.z).rgb; diffuseColor.a = 1.0;
+        ${mouille ? `{ // rivage : le sable fonce en descendant vers l'eau, une ligne d'écume ondule au bord
+          float hb = vRWP.y - uMouille, vague = 0.025 * sin(vRWP.x * 1.7 + vRWP.z * 0.6 + uTemps * 1.3) + 0.015 * sin(vRWP.z * 2.3 - uTemps * 0.9);
+          float wet = 1.0 - smoothstep(0.04, 0.42, hb + vague * 0.5);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.64, 0.74, 0.8), wet * 0.8);
+          float e = hb + vague, ecume = smoothstep(0.03, 0.06, e) * (1.0 - smoothstep(0.085, 0.14, e));
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.98, 1.0), ecume * 0.9); }` : ''}`)
+        .replace('#include <alphatest_fragment>', '').replace('#include <color_fragment>', '').replace('#include <common>', '#include <common>\nuniform sampler2D uGen; uniform vec3 uGenOrg;' + (mouille ? ' uniform float uMouille;' : '')); }
     else if (sol) sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#ifdef USE_MAP
         vec4 sampledDiffuseColor = texture2D(map, vMapUv + (texture2D(uDetail, vRWP.xz * 0.21).bg - 0.5) * 0.035);
         ${bord ? `{ vec3 ab = uB - uA; float m = clamp(dot(sampledDiffuseColor.rgb - uA, ab) / dot(ab, ab), 0.0, 1.0);
@@ -178,7 +185,7 @@ export function preparer(mesh, nom = '', o = {}) {
         diffuseColor *= sampledDiffuseColor;
       #endif`).replace('#include <common>', '#include <common>\n' + (bord ? 'uniform vec3 uA; uniform vec3 uB;' : ''));
   };
-  mat.customProgramCacheKey = () => 'remake' + (arbre ? 'A' : '') + (herbe ? 'H' : '') + (gen ? 'G' : sol ? 'S' + (nom === 'egrass' ? 'e' : '') + (bord ? 'B' : '') : '') + (o.volume ? 'V' + (o.vent ? 'v' : '') + (o.recoit ?? '') + (o.relief ?? '') + (o.souplesse ?? '') + (o.gain ?? '') : '');
+  mat.customProgramCacheKey = () => 'remake' + (arbre ? 'A' : '') + (herbe ? 'H' : '') + (gen ? 'G' + (mouille ? 'M' : '') : sol ? 'S' + (nom === 'egrass' ? 'e' : '') + (bord ? 'B' : '') : '') + (o.volume ? 'V' + (o.vent ? 'v' : '') + (o.recoit ?? '') + (o.relief ?? '') + (o.souplesse ?? '') + (o.gain ?? '') : '');
   mat.needsUpdate = true;
 }
 
@@ -387,16 +394,20 @@ const FICHIERS = { sapin: [0.5, 0.0035, true, 1.12], Herbe_haute_ronde: [0.6, 0.
   Baton_court: [1, 0, false], Baton_droit: [1, 0, false], Baton_fourche: [1, 0, false], Baton_rameau: [1, 0, false],
   Souche_coupee: [0.8, 0, true], Souche_cassee: [0.8, 0, true], Demi_tronc: [0.8, 0, true], Ecorce: [0.8, 0, true], Tronc_branchu: [0.8, 0, true], Tronc_creux: [0.8, 0, true],
   Lierre_cascade: [0.6, 0, false], Lierre_rideau: [0.6, 0, false] };
+/** le mobilier fait dans Blender (modeles/batiments/) que le remake pose à la place de dessins du jeu : clôtures, tulipes */
+const MOBILIER = { Cloture_section: [0.85, 0, true], Cloture_poteau: [0.85, 0, true],
+  Tulipes_roses: [1, 0.6, false], Tulipes_rouges: [1, 0.6, false], Tulipes_jaunes: [1, 0.6, false], Tulipes_orange: [1, 0.6, false],
+  Tulipes_violettes: [1, 0.6, false], Tulipes_melange: [1, 0.6, false] };
 export function chargerKit(pret) {
-  const k = kit(), noms = Object.keys(FICHIERS); let reste = noms.length; k.glb = {};
+  const k = kit(), noms = [...Object.keys(FICHIERS), ...Object.keys(MOBILIER)]; let reste = noms.length; k.glb = {};
   const fin = () => { if (--reste === 0) pret?.(); };
-  for (const nom of noms) new GLTFLoader().load(new URL(`../modeles/essai/${nom}.glb`, import.meta.url).href, (gl) => {
+  for (const nom of noms) new GLTFLoader().load(new URL(MOBILIER[nom] ? `../modeles/batiments/${nom}.glb` : `../modeles/essai/${nom}.glb`, import.meta.url).href, (gl) => {
     let src = null; gl.scene.updateMatrixWorld(true); gl.scene.traverse((o) => { if (o.isMesh && !src) src = o; });
     if (src) {
       const g = src.geometry.clone().applyMatrix4(src.matrixWorld), p = g.getAttribute('position'), H = new Float32Array(p.count);
       for (let i = 0; i < p.count; i++) H[i] = Math.max(0, p.getY(i));
       g.setAttribute('aHaut', new THREE.BufferAttribute(H, 1)); g.deleteAttribute('color');
-      const [recoit, souplesse, porte, gain] = FICHIERS[nom], m = new THREE.MeshBasicMaterial({ map: src.material.map, side: THREE.DoubleSide });
+      const [recoit, souplesse, porte, gain] = FICHIERS[nom] || MOBILIER[nom], m = new THREE.MeshBasicMaterial({ map: src.material.map, side: THREE.DoubleSide });
       // la lumière est déjà dans la texture : le moteur n'ajoute que l'ombre portée (pas de modelé en plus)
       k.glb[nom] = { g, poser: (mesh) => { mesh.material = m; preparer(mesh, 'k_' + nom, { volume: true, vent: souplesse > 0, souplesse, recoit, relief: 0.12, porte, gain }); } };
     }
@@ -418,10 +429,10 @@ function kit() {
   return KIT;
 }
 
-/** des copies d'une géométrie : `liste` de [x, y, z, rotation, échelle, hauteur] */
+/** des copies d'une géométrie : `liste` de [x, y, z, rotation, échelle, hauteur, longueur] */
 function semis(g, poser, liste) {
   const m = new THREE.InstancedMesh(g, null, liste.length), M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
-  liste.forEach(([x, y, z, rot, e, eh], i) => { M4.compose(new THREE.Vector3(x, y, z), q.setFromAxisAngle(Y, rot), new THREE.Vector3(e, eh ?? e, e)); m.setMatrixAt(i, M4); });
+  liste.forEach(([x, y, z, rot, e, eh, el], i) => { M4.compose(new THREE.Vector3(x, y, z), q.setFromAxisAngle(Y, rot), new THREE.Vector3(el ?? e, eh ?? e, e)); m.setMatrixAt(i, M4); });
   poser(m); m.userData.partage = true; m.frustumCulled = false;
   return m;
 }
@@ -453,6 +464,27 @@ function geoRebords(cases, haut) {
   return geo(P, K, I);
 }
 
+/**
+ * Les lignes d'une clôture du jeu (repère de la carte) : [x0, z0, x1, z1, hauteur du sol]. Le jeu dessine une clôture
+ * est-ouest comme un panneau penché vers le nord (le pied au bord sud) et une clôture nord-sud comme une bande à plat
+ * vue de dessus, relevée de 0,36 et décalée de 0,35 vers le nord.
+ */
+function lignesCloture(mesh) {
+  const p = mesh.geometry.getAttribute('position'), out = [];
+  for (let q = 0; q + 6 <= p.count; q += 6) {
+    let x1 = Infinity, x2 = -Infinity, y1 = Infinity, y2 = -Infinity, z1 = Infinity, z2 = -Infinity, zPied = 0;
+    for (let i = q; i < q + 6; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      x1 = Math.min(x1, x); x2 = Math.max(x2, x); z1 = Math.min(z1, z); z2 = Math.max(z2, z);
+      if (y < y1) { y1 = y; zPied = z; } y2 = Math.max(y2, y);
+    }
+    if (y2 - y1 < 0.05) out.push([(x1 + x2) / 2, z1 + 0.35, (x1 + x2) / 2, z2 + 0.35, y1 - 0.36]);   // à plat : ligne nord-sud
+    else if (x2 - x1 >= z2 - z1) out.push([x1, zPied, x2, zPied, y1]);                                 // penché : ligne est-ouest
+    else out.push([(x1 + x2) / 2, z1, (x1 + x2) / 2, z2, y1]);                                         // debout nord-sud
+  }
+  return out;
+}
+
 /** cases couvertes par les triangles d'un mesh de la carte (coordonnées de la carte : −16 … 16) */
 function casesDe(mesh, sur) {
   const p = mesh.geometry.getAttribute('position');
@@ -470,9 +502,27 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
   const g = new THREE.Group(), k = kit();
   if (!R.volume) return g;
   const arbres = [], fleurs = { flower01: [], flower02: [] }, chemin = new Set(), herbeSol = new Set(), sableC = new Map(), solMeshes = [];
+  const clotures = [], rivages = [], tulipes = [];
   for (const sol of carte.children) if (sol.userData.sol) sol.traverse((o) => {
     if (!o.isMesh) return;
     const nom = o.userData.rem || o.userData.tex || '';
+    // clôtures blanches du jeu : les clôtures de bois faites dans Blender les remplacent (si le kit les a)
+    if (/^fence/.test(nom) && kit().glb?.Cloture_section) { clotures.push(...lignesCloture(o)); o.visible = false; return; }
+    // parterres de tulipes du jeu (un panneau par case, le pied au bord sud) : des touffes de tulipes en volume
+    if (nom === 'yo_sp1' && kit().glb?.Tulipes_roses) {
+      const p = o.geometry.getAttribute('position');
+      for (let q = 0; q + 6 <= p.count; q += 6) {
+        let x1 = Infinity, x2 = -Infinity, y1 = Infinity, zp = 0;
+        for (let i = q; i < q + 6; i++) { x1 = Math.min(x1, p.getX(i)); x2 = Math.max(x2, p.getX(i)); if (p.getY(i) < y1) { y1 = p.getY(i); zp = p.getZ(i); } }
+        for (let x = x1; x < x2 - 0.5; x++) tulipes.push([x, y1 - 0.15, zp - 1.1]);
+      }
+      o.visible = false; return;
+    }
+    if (R.gen4 && /^(sea_line|swave_p)/.test(nom)) { o.visible = false; return; }   // liserés de vagues en pixels
+    if (R.gen4 && /^swave_un/.test(nom)) {   // rampe du sable vers l'eau : sable du programme, mouillé vers le bas
+      const p = o.geometry.getAttribute('position'); let bas = Infinity; for (let i = 0; i < p.count; i++) bas = Math.min(bas, p.getY(i));
+      rivages.push([o, bas]); casesDe(o, (x, z) => sableC.set(x + ',' + z, 1)); return;
+    }
     if (CONIFERE.test(nom)) {
       // un panneau = deux triangles ; sa largeur dit combien d'arbres il montre (un arbre = deux cases)
       const p = o.geometry.getAttribute('position');
@@ -495,6 +545,8 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
     } else if (CACHE.test(nom)) o.visible = false;
     if (o.visible && SOL.test(nom)) solMeshes.push(o);
     if (/^(road0|beach0)/.test(nom)) { const v = 1; casesDe(o, (x, z) => sableC.set(x + ',' + z, Math.max(v, sableC.get(x + ',' + z) || 0))); }
+    // sous la mer, le sol du programme est du sable : le bord de plage reste du sable jusqu'à l'eau (pas de liseré d'herbe)
+    if (R.gen4 && /^sea_(un|on)/.test(nom)) casesDe(o, (x, z) => sableC.set(x + ',' + z, 1));
     if (CONIFERE.test(nom) || nom === 'flower01' || nom === 'flower02' || CACHE.test(nom)) return;
     if (/^road0|^beach|^pond|^sea|^river|^slope|^wall|^cliff|^bridge|^swave/.test(nom)) casesDe(o, (x, z) => chemin.add(x + ',' + z));
     else if (/^grass0\d(gs)?$/.test(nom)) casesDe(o, (x, z) => herbeSol.add(x + ',' + z));
@@ -509,6 +561,7 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
     tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.anisotropy = 4; tex.needsUpdate = true;
     const gen = { tex, org: new THREE.Vector3(x0, y0, BLOC) };
     for (const o of solMeshes) { o.material = o.material.clone(); o.material.transparent = false; o.material.alphaTest = 0; o.material.depthWrite = true; preparer(o, o.userData.rem, { gen }); }
+    for (const [o, bas] of rivages) { o.material = o.material.clone(); o.material.transparent = false; o.material.alphaTest = 0; o.material.depthWrite = true; preparer(o, 'rivage', { gen, mouille: bas }); }
     g.userData.liberer = () => tex.dispose();
   }
   for (let y = y0; y < y0 + BLOC; y++) for (let x = x0; x < x0 + BLOC; x++) {
@@ -561,6 +614,33 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
   for (const c of rebords) if (hash(c.x, c.y, 280) < 0.3 && ROT[c.mb] !== undefined) {
     const a = ROT[c.mb]; pose(hash(c.x, c.y, 281) < 0.5 ? 'Lierre_cascade' : 'Lierre_rideau', [c.x + 0.5 + Math.sin(a) * 0.12, c.h + 0.46, c.y + 0.5 + Math.cos(a) * 0.2, a, 0.7, 0.4]);
   }
+  // clôtures : une section de bois par case le long de chaque ligne du jeu, un poteau à chaque bout de section
+  if (clotures.length) {
+    const vus = new Set(), poteau = (x, y, z) => { const c = Math.round(x * 4) + ',' + Math.round(z * 4); if (vus.has(c)) return; vus.add(c); pose('Cloture_poteau', [x, y, z, hash(x * 5, z * 5) * 0.3, 0.92, 0.85]); };
+    for (const [ax, az, bx, bz, y] of clotures) {
+      const L = Math.hypot(bx - ax, bz - az); if (L < 0.2) continue;
+      const n = Math.max(1, Math.round(L)), rot = Math.abs(bx - ax) >= Math.abs(bz - az) ? 0 : Math.PI / 2;
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n; pose('Cloture_section', [cx + ax + (bx - ax) * t, y, cy + az + (bz - az) * t, rot, 1, 0.85, (L / n) / 1.25]);
+      }
+      for (let i = 0; i <= n; i++) { const t = i / n; poteau(cx + ax + (bx - ax) * t, y, cy + az + (bz - az) * t); }
+    }
+  }
+  // tulipes : quatre grosses touffes par case, couleurs par taches (rose et orange surtout, comme le jeu)
+  const TU = ['Tulipes_roses', 'Tulipes_orange', 'Tulipes_roses', 'Tulipes_melange', 'Tulipes_orange', 'Tulipes_rouges', 'Tulipes_violettes', 'Tulipes_jaunes'];
+  for (const [x, y, z] of tulipes) {
+    const X = cx + x, Z = cy + z, t = hash(Math.floor(X / 2), Math.floor(Z / 2), 300);
+    [[0.27, 0.28], [0.75, 0.3], [0.3, 0.76], [0.76, 0.78]].forEach(([a, b], i) => {
+      const nom = hash(X, Z, 310 + i) < 0.75 ? TU[(t * 3 | 0) + (i % 2)] : TU[(hash(X, Z, 320 + i) * TU.length) | 0];
+      pose(nom, [X + a + (hash(X, Z, 330 + i) - 0.5) * 0.12, y, Z + b + (hash(X, Z, 340 + i) - 0.5) * 0.12, hash(X, Z, 350 + i) * TAU, 1.75 + 0.3 * hash(X, Z, 360 + i)]);
+    });
+  }
+  // rien ne traverse un bâtiment : arbres, fleurs, brindilles, souches… posés dans l'emprise d'un bâtiment sont retirés
+  const emprises = [];
+  carte.updateWorldMatrix(true, true);
+  for (const b of carte.children) if (!b.userData.sol) { const bx = new THREE.Box3().setFromObject(b); if (!bx.isEmpty() && bx.max.y - bx.min.y > 1.4) emprises.push(bx); }
+  const dehors = (l, m) => l.filter(([x, , z]) => !emprises.some((b) => x > b.min.x - m && x < b.max.x + m && z > b.min.z - m && z < b.max.z + m));
+  if (emprises.length) for (const nom of Object.keys(tas)) if (!/^Cloture/.test(nom)) tas[nom] = dehors(tas[nom], nom === 'sapin' ? 0.55 : 0.02);
   for (const [nom, l] of Object.entries(tas)) if (K[nom] && l.length) g.add(semis(K[nom].g, K[nom].poser, l));
   if (rebords.length) { const m = new THREE.Mesh(geoRebords(rebords, 0.5)); k.mRoche(m); m.frustumCulled = false; g.add(m); }
   return g;
