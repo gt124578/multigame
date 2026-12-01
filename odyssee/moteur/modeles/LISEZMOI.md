@@ -26,6 +26,9 @@ de ce qu'ils remplacent dans `remplacements.json`. Rien à recompiler : on recha
   est rendu sans lumière, comme sur DS : seule compte la couleur de base et sa texture).
 - `"portes": [24, 25, …]` (à la racine du fichier) : portes du jeu (numéros de bâtiments) enlevées quand elles sont
   dans l'emprise d'un bâtiment remplacé, pour un bâtiment fait à la main qui a déjà sa porte.
+- `"rotor": { "fichier": "…_rotor.glb", "position": [x, y, z], "axe": [x, y, z], "vitesse": 0.5 }` : une pièce qui
+  tourne (pales d'éolienne…), dans son propre .glb avec l'origine sur l'axe ; `position` et `axe` dans le repère du
+  modèle (axes de Blender), `vitesse` en tours par seconde.
 - Avec le rendu remake, un bâtiment remplacé porte et reçoit les ombres comme ceux du jeu (`"ombre": false` pour
   l'éviter).
 - `moteur.html?sansmodeles` montre le jeu sans les remplacements (pour comparer).

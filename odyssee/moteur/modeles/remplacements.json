@@ -38,9 +38,36 @@
       "_jeu": "en_h01b"
     },
     "20": "batiments/Maison_joueur.glb",
-    "21": "batiments/Labo.glb",
+    "21": {
+      "fichier": "batiments/Labo_observatoire.glb",
+      "echelle": 0.722,
+      "decalage": [
+        -2.033,
+        0.473,
+        0
+      ],
+      "_jeu": "wk_labo"
+    },
     "22": "batiments/Maison_A.glb",
     "23": "batiments/Maison_B.glb",
+    "27": {
+      "fichier": "batiments/Eolienne.glb",
+      "_jeu": "wk_sp1",
+      "rotor": {
+        "fichier": "batiments/Eolienne_rotor.glb",
+        "position": [
+          -0.356,
+          -0.508,
+          4.92
+        ],
+        "axe": [
+          -0.574,
+          -0.819,
+          0
+        ],
+        "vitesse": 0.45
+      }
+    },
     "29": {
       "fichier": "batiments/Panneau_poteau.glb",
       "echelle": 1.0,

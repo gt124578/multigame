@@ -38,6 +38,17 @@ export class Remplacements {
     this.fichiers = new Map();      // fichier → { pret, gltf } (la scène lue une fois)
     this.surPret = null;            // appelé quand un fichier arrive (le rendu refait ce qui en a besoin)
     this.chargeur = new GLTFLoader();
+    this.tournants = new Set();     // pièces qui tournent (rotors) des copies posées
+  }
+  /** fait tourner les rotors ; oublie ceux dont la copie n'est plus dans la scène */
+  animer(temps) {
+    const q = new THREE.Quaternion();
+    for (const t of this.tournants) {
+      let o = t.pivot; while (o.parent) o = o.parent;
+      if (!o.isScene) { if (t.vu) this.tournants.delete(t); continue; }   // retiré de la scène (bloc défait) : oublié
+      t.vu = true;
+      t.pivot.quaternion.copy(q.setFromAxisAngle(t.axe, t.phase + temps / 1000 * t.vitesse * 6.2832));
+    }
   }
   /** l'entrée d'une carte (par lieu ou par numéro), d'un bâtiment, d'un personnage, d'un objet ; ou null */
   carte(numero, zone) { return this.cartes[zone] || this.cartes[String(numero)] || null; }
@@ -83,6 +94,7 @@ export class Remplacements {
    */
   copie(e) {
     if (!this.pret(e)) return null;
+    if (e.rotor && !this.pret(e.rotor)) return null;   // la partie qui tourne (éolienne…) : lue à part
     const g = this.fichiers.get(e.fichier).gltf;
     const anime = g.animations?.length && (() => { let os = false; g.scene.traverse((o) => { if (o.isSkinnedMesh) os = true; }); return os; })();
     const objet = anime ? cloneAvecOs(g.scene) : g.scene.clone();
@@ -91,6 +103,14 @@ export class Remplacements {
     objet.scale.multiplyScalar(s);
     if (e.decalage) objet.position.add(new THREE.Vector3(e.decalage[0], e.decalage[2] ?? 0, -(e.decalage[1] ?? 0)));
     if (e.rotation) objet.rotation.y += THREE.MathUtils.degToRad(e.rotation);
+    if (e.rotor) {
+      // pièce qui tourne : son propre .glb, origine sur l'axe, posée à `position` (axes de Blender, dans le modèle)
+      const [px, py, pz] = e.rotor.position || [0, 0, 0], [ax, ay, az] = e.rotor.axe || [0, 1, 0];
+      const pivot = new THREE.Group(); pivot.position.set(px, pz, -py);
+      pivot.add(this.fichiers.get(e.rotor.fichier).gltf.scene.clone());
+      objet.add(pivot);
+      this.tournants.add({ pivot, axe: new THREE.Vector3(ax, az, -ay).normalize(), vitesse: e.rotor.vitesse ?? 0.6, phase: Math.random() * 6.28 });
+    }
     r.add(objet);
     r.userData.remplacement = e;
     return { objet: r, animations: g.animations || [] };

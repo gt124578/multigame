@@ -607,6 +607,20 @@ export class Rendu {
     if (c.carre) { this.camera.projectionMatrix.elements[0] *= Math.sin(incl); this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert(); }
     this.camera.lookAt(cible.x + sec, cible.y, cible.z);
     this.remake?.maj(cible.x, cible.y, cible.z, temps, !!T.zone?.interieur);
+    // la nuit (rendu remake), les personnages prennent la couleur de la lumière ; le jour, leur couleur d'origine
+    if (this.remake) {
+      const k = this.remake.teintePerso;
+      if (k || this.teintePersoAvant) for (const sp of this.sprites.values()) sp.g.traverse((o) => {
+        if (!o.isMesh || !o.material) return;
+        for (const m of [].concat(o.material)) {
+          if (!m.color) continue;
+          const c0 = (m.userData.c0 ||= m.color.clone());   // couleur d'origine, gardée la première fois
+          if (k) m.color.setRGB(c0.r * k[0], c0.g * k[1], c0.b * k[2]); else m.color.copy(c0);
+        }
+      });
+      this.teintePersoAvant = !!k;
+    }
+    this.rem?.animer?.(temps);
     this.renderer.render(this.scene, this.camera);
   }
   infos() { const i = this.renderer.info; return { appels: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures }; }

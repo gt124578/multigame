@@ -4,6 +4,7 @@
 // murs, vitesse du jeu, équipe toute faite, badges, CS. Rien n'est sauvegardé dans la partie (sauf si on sauvegarde),
 // la revue des lieux (bon / à revoir, avec une note) est gardée dans le navigateur.
 import { Monde } from '../engine/carte.js';
+import { R as CIEL, REMAKE_ACTIF } from './remake.js';
 
 const CLE_REVUE = 'moteur-hgss-labo-revue';
 const CLE_REGLAGES = 'moteur-hgss-labo';
@@ -47,6 +48,7 @@ export class Labo {
       if (e.repeat) return;
       if (e.code === 'KeyJ') { e.preventDefault(); this.panneau ? this.fermer() : this.ouvrirLieux(); }
       else if (e.code === 'KeyN' && !this.panneau) { e.preventDefault(); this.suivant(e.shiftKey ? -1 : 1); }
+      else if (e.code === 'KeyH' && REMAKE_ACTIF) { e.preventDefault(); [...this.barre.children].find((b) => b.textContent.startsWith('🌗'))?.click(); }
     }, true);
     setInterval(() => this.majInfo(), 300);
   }
@@ -135,6 +137,12 @@ export class Labo {
       ['💖 Soigner', () => { for (const m of T.etat.equipe) c.pont.pokemon.soigner(m); this.toast('Équipe soignée'); }],
       [`📝 Revue ${vus}/${this.lieux.length}`, () => this.ouvrirRevue()],
       ['📐 Gabarit (.obj)', () => this.gabarit(), 'Les formes de la carte où l\'on est (sans textures), à ouvrir dans Blender pour modeler par-dessus'],
+      ...(REMAKE_ACTIF ? [[`🌗 Ciel : ${{ jour: 'soleil fixe', cycle: 'jour et nuit', nuit: 'nuit' }[CIEL.ciel] || CIEL.ciel}`, () => {
+        const m = ['cycle', 'jour', 'nuit'], i = m.indexOf(CIEL.ciel);
+        if (CIEL.ciel === 'cycle') CIEL.heure = this.ctx.R.remake?.heure ?? CIEL.heure;   // reprendre le cycle là où il était
+        CIEL.ciel = m[(i + 1) % m.length];
+        if (CIEL.ciel === 'cycle') CIEL.heure = (CIEL.heure - performance.now() / 1000 / (CIEL.jour * 60) * 24 + 240) % 24;
+      }, 'Jour et nuit : le soleil tourne, puis la lune éclaire et fait les ombres · soleil fixe · nuit (aussi la touche H)']] : []),
     ];
     this.barre.innerHTML = '';
     for (const [label, fn, titre] of items) {
@@ -151,7 +159,8 @@ export class Labo {
     const nb = (a) => (a || []).length;
     const bat = this.batimentProche();
     const renc = Object.keys(z.rencontres || {}).filter((k) => z.rencontres[k]?.especes?.length).join(', ') || 'aucune';
-    this.info.innerHTML = `<b>${esc(z.nom || z.id)}</b> <span>${esc(z.id)}</span>${th ? ` · carte n° ${th.carte}` : ''} · x ${j.x} y ${j.y}${bat ? ` · bâtiment n° ${bat}` : ''}<br>`
+    const hh = this.ctx.R?.remake?.heure, heure = REMAKE_ACTIF && CIEL.ciel !== 'jour' && hh !== undefined ? ` · ${Math.floor(hh)} h ${String(Math.floor(hh % 1 * 60)).padStart(2, '0')}` : '';
+    this.info.innerHTML = `<b>${esc(z.nom || z.id)}</b> <span>${esc(z.id)}</span>${th ? ` · carte n° ${th.carte}` : ''} · x ${j.x} y ${j.y}${bat ? ` · bâtiment n° ${bat}` : ''}${heure}<br>`
       + `${nb(z.warps)} portes · ${nb(z.objets)} objets · ${nb(z.panneaux)} panneaux · ${nb(z.declencheurs)} déclencheurs · rencontres : ${esc(renc)}`
       + (r ? `<br>${r.etat === 'ok' ? '✓ bon' : '✗ à revoir'}${r.note ? ' — ' + esc(r.note) : ''}` : '');
   }

@@ -13,13 +13,16 @@ d'Odyssée, onglet Scripting), puis préparés pour le moteur :
 | Fichier | Remplace (n° du jeu) |
 |---|---|
 | `Maison_joueur.glb` | 20 (maison du héros) — gabarit exact ; aussi 312, 313 |
-| `Labo.glb` | 21 (labo) — gabarit exact |
+| `Labo.glb` | (ancien labo de Bourg Geon, gabarit exact du n° 21 ; plus utilisé) |
 | `Maison_A.glb`, `Maison_B.glb` | 22, 23 — gabarit exact ; aussi des maisons d'autres villes |
 | `Centre_soins.glb` | 40 (centre Pokémon), 2, 62 — gabarit du jeu, élargi |
 | `Boutique.glb` | 39, 1, 63 (boutiques), réduite à 68 % |
 | `Chaumiere.glb`, `Maison_ronde.glb`, `Maison_parisienne.glb`, `Maison_parisienne_2.glb`, `Maison_colombage.glb`, `Maison_verte.glb`, `Maison_bleue.glb` | les maisons des autres villes (voir `remplacements.json`, clé `_jeu`) |
-| `Labo_observatoire.glb` | 314 (labo de Bourg Palette) |
+| `Labo_observatoire.glb` | 21 (labo de Bourg Geon) et 314 (labo de Bourg Palette), mis à l'échelle |
 | `Panneau_poteau.glb`, `Panneau_affichage.glb` | panneaux 29–34 |
+| `Eolienne.glb` + `Eolienne_rotor.glb` | 27 (éoliennes de Bourg Geon), le rotor tourne |
+| `Jardiniere_fleurs.glb` | 52 (jardinière de Ville Griotte) ; `Parterre_tulipes.glb` : 51 |
+| `Cloture_section.glb`, `Cloture_poteau.glb`, `Tulipes_*.glb` | posés par le rendu remake à la place des clôtures blanches et des parterres de tulipes dessinés dans les cartes |
 
 Les maisons qui ne sont pas au gabarit exact sont mises à l'échelle (`echelle`) et décalées (`decalage`) pour que
 leur porte tombe sur la porte du jeu (là où est le téléporteur) et qu'elles ne débordent pas trop de l'emprise.

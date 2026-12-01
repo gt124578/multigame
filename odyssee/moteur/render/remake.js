@@ -25,6 +25,11 @@ export const R = {
   volume: true,        // hautes herbes, conifères, rebords et fleurs en volume ; sol peint
   vent: 1,             // amplitude du vent (0 = immobile)
   rafales: 0.07,       // éclat des rafales sur les hautes herbes
+  // ciel : « jour » (soleil fixe, réglé par azimut / elevation), « cycle » (le soleil tourne, puis la nuit vient : la
+  // lune éclaire en bleu et porte les ombres, comme une nuit américaine), « nuit » (la nuit seule) ; ?ciel=… &heure=…
+  ciel: (typeof location !== 'undefined' && new URLSearchParams(location.search).get('ciel')) || 'cycle',
+  heure: +((typeof location !== 'undefined' && new URLSearchParams(location.search).get('heure')) || 9),   // heure au lancement
+  jour: 12,            // durée d'une journée entière (minutes) en mode cycle
 };
 
 if (REMAKE_ACTIF && typeof window !== 'undefined') window.__remake = R;
@@ -251,12 +256,47 @@ export class Remake {
     U.uOmbreMat.value = lum.shadow.matrix;
     Object.defineProperty(U.uOmbre, 'value', { get: () => lum.shadow.map?.texture ?? null, set: () => {} });
   }
+  /**
+   * la lumière du moment : direction (azimut, élévation en degrés), couleur au soleil, couleur à l'ombre, force de
+   * l'ombre, voile chaud. En mode cycle l'heure avance ; le soleil va du nord-est au nord-ouest en passant par le nord
+   * (toujours dans le haut de l'écran, comme les tuiles de Pokémon), la lune prend le relais la nuit.
+   */
+  ciel(temps) {
+    if (R.ciel !== 'cycle' && R.ciel !== 'nuit') return { az: R.azimut, el: R.elevation, soleil: R.soleil, teinte: R.teinte, ombre: R.ombre, brume: R.brume, heure: null };
+    const h = R.ciel === 'nuit' ? 23 : ((R.heure + temps / 1000 / (R.jour * 60) * 24) % 24 + 24) % 24;
+    this.heure = h;
+    const lisse = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const jour = lisse(5, 7, h) * (1 - lisse(18.5, 20.5, h));            // 1 le jour, 0 la nuit
+    const mel3 = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+    let az, el, lum, k;
+    if (jour > 0.5) {   // soleil : levé à 6 h au nord-est, couché à 19 h au nord-ouest
+      const u = Math.min(1, Math.max(0, (h - 6) / 13)), haut = Math.sin(Math.PI * u);
+      az = 30 + 120 * u; el = 10 + 48 * haut;
+      lum = mel3([1.3, 0.8, 0.52], R.soleil, Math.min(1, haut * 1.6));   // rasant : orangé
+      k = (jour - 0.5) * 2;
+    } else {            // lune : de 20 h à 5 h
+      const u = (((h - 19.5) % 24 + 24) % 24) / 9.5, haut = Math.sin(Math.PI * Math.min(1, u));
+      az = 45 + 90 * Math.min(1, u); el = 22 + 26 * haut;
+      lum = [0.5, 0.62, 0.95];
+      k = (0.5 - jour) * 2;
+    }
+    // au crépuscule, la lumière faiblit avant que la lune ne prenne le relais (pas de saut d'ombre visible)
+    const nuit = 1 - jour;
+    const teinte = mel3(R.teinte, [0.13, 0.18, 0.36], nuit);
+    const soleil = mel3(mel3(teinte, [1, 1, 1], 0.15), lum, 0.35 + 0.65 * k);
+    return { az, el, soleil, teinte, ombre: R.ombre * (0.35 + 0.65 * k), brume: R.brume * jour * (0.4 + 0.6 * k), heure: h };
+  }
   maj(cx, cy, cz, temps, dedans = false) {
     U.uTemps.value = temps / 1000;
-    U.uOmbreForce.value = R.ombre * (dedans ? 0.45 : 1); U.uTeinte.value.set(...R.teinte); U.uNuagesForce.value = dedans ? 0 : R.nuages;
-    U.uVent.value = R.vent; U.uRafales.value = R.rafales; U.uSoleil.value.set(...R.soleil);
-    this.voile.visible = !dedans && R.brume > 0; this.voile.material.uniforms.uForce.value = R.brume;
-    const az = THREE.MathUtils.degToRad(R.azimut), el = THREE.MathUtils.degToRad(R.elevation);
+    const L = this.ciel(temps);
+    // dedans : la lumière du dehors ne compte plus (sauf la nuit, un peu)
+    const nuitDedans = dedans && L.heure !== null ? L.teinte.map((v) => 0.55 + 0.45 * Math.min(1, v * 2.2)) : null;
+    U.uOmbreForce.value = L.ombre * (dedans ? 0.45 : 1); U.uTeinte.value.set(...(nuitDedans || L.teinte)); U.uNuagesForce.value = dedans ? 0 : R.nuages;
+    U.uVent.value = R.vent; U.uRafales.value = R.rafales; U.uSoleil.value.set(...(dedans && L.heure !== null ? R.soleil : L.soleil));
+    this.voile.visible = !dedans && L.brume > 0.01; this.voile.material.uniforms.uForce.value = L.brume;
+    // la couleur que prennent les personnages (dessins plats) : celle de la lumière du moment, adoucie
+    this.teintePerso = dedans || L.heure === null ? null : L.soleil.map((v, i) => Math.min(1, 0.5 * v + 0.5 * L.teinte[i] * 1.6 + 0.05));
+    const az = THREE.MathUtils.degToRad(L.az), el = THREE.MathUtils.degToRad(L.el);
     // vers la lumière : azimut compté depuis l'est, dans le sens inverse des aiguilles ; z vers le sud
     const v = new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), -Math.sin(az) * Math.cos(el));
     U.uVersSoleil.value.copy(v);
@@ -485,6 +525,24 @@ function lignesCloture(mesh) {
   return out;
 }
 
+/** rayon du pied du sapin du kit à l'échelle 1 (deux fois : diamètre ; un peu moins pour laisser les pointes se frôler) */
+const RAYON_SAPIN = 2.9;
+/**
+ * Les arbres du jeu sont des panneaux serrés qui se chevauchent : en volume, ils se traverseraient. On garde un arbre
+ * seulement s'il est à plus de 2 cases de ceux déjà gardés (ordre tiré au hasard, mais toujours le même), et chacun
+ * retient la distance de son plus proche voisin (4e valeur) pour sa taille.
+ */
+function espacer(liste) {
+  const ordre = liste.map((p, i) => [hash(Math.round(p[0] * 10), Math.round(p[2] * 10), 77), p]).sort((a, b) => a[0] - b[0]).map((a) => a[1]);
+  const grille = new Map(), cle = (x, z) => Math.floor(x / 2) + ',' + Math.floor(z / 2), gardes = [];
+  const voisins = (x, z) => { const out = []; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) out.push(...(grille.get((Math.floor(x / 2) + a) + ',' + (Math.floor(z / 2) + b)) || [])); return out; };
+  for (const p of ordre) {
+    if (voisins(p[0], p[2]).some((q) => Math.hypot(q[0] - p[0], (q[2] - p[2]) * 1.1) < 2.0)) continue;
+    const k = cle(p[0], p[2]); if (!grille.has(k)) grille.set(k, []); grille.get(k).push(p); gardes.push(p);
+  }
+  return gardes.map((p) => { let d = 4; for (const q of voisins(p[0], p[2])) if (q !== p) d = Math.min(d, Math.hypot(q[0] - p[0], q[2] - p[2])); return [p[0], p[1], p[2], d]; });
+}
+
 /** cases couvertes par les triangles d'un mesh de la carte (coordonnées de la carte : −16 … 16) */
 function casesDe(mesh, sur) {
   const p = mesh.geometry.getAttribute('position');
@@ -573,7 +631,7 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
     else if (herbeSol.has(lx + ',' + lz) && !chemin.has(lx + ',' + lz)) {
       // petites touffes : partout un peu, davantage contre un chemin
       const pres = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => chemin.has((lx + a) + ',' + (lz + b)));
-      const n = pres ? 2 + (hash(x, y, 5) * 3 | 0) : hash(x, y, 6) < 0.4 ? 1 + (hash(x, y, 7) * 2 | 0) : 0;
+      const n = pres ? (hash(x, y, 5) < 0.55 ? 1 : 0) + (hash(x, y, 8) < 0.25 ? 1 : 0) : hash(x, y, 6) < 0.14 ? 1 : 0;   // clairsemées
       for (let i = 0; i < n; i++) touffes.push([x + hash(x, y, 100 + i), h, y + hash(x, y, 120 + i), hash(x, y, 140 + i) * 6.28, 0.7 + 0.8 * hash(x, y, 160 + i)]);
     }
   }
@@ -588,8 +646,12 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
   } else if (hautes.length) g.add(semis(k.haute, k.mHaute, hautes));
   if (K.Herbe_touffe) for (const [x, y, z, rot, e] of touffes) pose('Herbe_touffe', [x, y, z, rot, 0.5 + 0.35 * e]);
   else if (touffes.length) g.add(semis(k.petite, k.mPetite, touffes));
-  const arb = local(arbres), ea = K.sapin ? R.sapin : 1;
-  if (arb.length) { const l = arb.map(([x, y, z]) => [x, y, z, hash(x * 7, z * 7) * TAU, ea * (0.92 + 0.14 * hash(x * 3, z * 5)), ea * (0.94 + 0.16 * hash(x * 5, z * 3))]); if (K.sapin) tas.sapin = l; else g.add(semis(k.conifere, k.mArbre, l)); }
+  const arb = espacer(local(arbres)), ea = K.sapin ? R.sapin : 1;
+  if (arb.length) {
+    // chaque sapin est réduit s'il le faut pour que sa jupe ne rentre pas dans celle du plus proche voisin
+    const l = arb.map(([x, y, z, dv]) => { const e = Math.min(ea * (0.92 + 0.14 * hash(x * 3, z * 5)), dv / RAYON_SAPIN); return [x, y, z, hash(x * 7, z * 7) * TAU, e, e * (1.02 + 0.16 * hash(x * 5, z * 3))]; });
+    if (K.sapin) tas.sapin = l; else g.add(semis(k.conifere, k.mArbre, l));
+  }
   for (const [nom, gf, kn] of [['flower01', k.orange, 'Fleurs_orange'], ['flower02', k.blanche, 'Fleurs_blanches']]) if (fleurs[nom].length) {
     const l = local(fleurs[nom]).map(([x, y, z]) => [x + (hash(x * 9, z * 9) - 0.5) * 0.12, y - 0.1, z + (hash(x * 9, z * 9, 1) - 0.5) * 0.12, hash(x * 9, z * 9, 2) * TAU, 0.95 + 0.4 * hash(x * 9, z * 9, 3)]);
     if (K[kn]) (tas[kn] ||= []).push(...l); else g.add(semis(gf, k.mFleur, l));
