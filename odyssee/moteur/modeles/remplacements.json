@@ -67,7 +67,15 @@
         -0.255,
         0
       ],
-      "_jeu": "board_a"
+      "_jeu": "board_a",
+      "presDUneMaison": {
+        "fichier": "batiments/Boite_aux_lettres.glb",
+        "decalage": [
+          0.03,
+          -0.255,
+          0
+        ]
+      }
     },
     "30": {
       "fichier": "batiments/Panneau_poteau.glb",
@@ -77,7 +85,15 @@
         -0.125,
         0
       ],
-      "_jeu": "board_b"
+      "_jeu": "board_b",
+      "presDUneMaison": {
+        "fichier": "batiments/Boite_aux_lettres.glb",
+        "decalage": [
+          0.0,
+          -0.125,
+          0
+        ]
+      }
     },
     "31": {
       "fichier": "batiments/Panneau_poteau.glb",
@@ -87,7 +103,15 @@
         0.065,
         0
       ],
-      "_jeu": "board_c"
+      "_jeu": "board_c",
+      "presDUneMaison": {
+        "fichier": "batiments/Boite_aux_lettres.glb",
+        "decalage": [
+          0.035,
+          0.065,
+          0
+        ]
+      }
     },
     "32": {
       "fichier": "batiments/Panneau_affichage.glb",
@@ -97,7 +121,15 @@
         -0.03,
         0
       ],
-      "_jeu": "board_d"
+      "_jeu": "board_d",
+      "presDUneMaison": {
+        "fichier": "batiments/Boite_aux_lettres.glb",
+        "decalage": [
+          0.0,
+          -0.03,
+          0
+        ]
+      }
     },
     "33": {
       "fichier": "batiments/Panneau_poteau.glb",
@@ -107,7 +139,15 @@
         -0.03,
         0
       ],
-      "_jeu": "board_e"
+      "_jeu": "board_e",
+      "presDUneMaison": {
+        "fichier": "batiments/Boite_aux_lettres.glb",
+        "decalage": [
+          0.0,
+          -0.03,
+          0
+        ]
+      }
     },
     "34": {
       "fichier": "batiments/Panneau_poteau.glb",
@@ -117,7 +157,15 @@
         -0.075,
         0
       ],
-      "_jeu": "board_f"
+      "_jeu": "board_f",
+      "presDUneMaison": {
+        "fichier": "batiments/Boite_aux_lettres.glb",
+        "decalage": [
+          0.0,
+          -0.075,
+          0
+        ]
+      }
     },
     "37": {
       "fichier": "batiments/Maison_colombage.glb",

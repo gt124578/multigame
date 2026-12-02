@@ -214,8 +214,16 @@ export class Rendu {
         if (this.rem) {
           const emprises = [];
           o.updateMatrixWorld(true);   // la carte est encore à l'origine : emprises dans son repère
+          // maisons de la carte (grands bâtiments) : un panneau posé tout contre devient une boîte aux lettres
+          const maisons = [];
+          for (const k of o.children) if (k.userData.batiment !== undefined) {
+            const bx = new THREE.Box3().setFromObject(k);
+            if (bx.max.y - bx.min.y > 2.4 && bx.max.x - bx.min.x > 3) maisons.push(bx);
+          }
+          const presDUneMaison = (p) => maisons.some((b) => Math.max(b.min.x - p.x, 0, p.x - b.max.x) < 1.1 && Math.max(b.min.z - p.z, 0, p.z - b.max.z) < 1.1);
           for (const k of [...o.children]) {
-            const eb = k.userData.batiment !== undefined && this.rem.batiment(k.userData.batiment);
+            let eb = k.userData.batiment !== undefined && this.rem.batiment(k.userData.batiment);
+            if (eb?.presDUneMaison && presDUneMaison(k.position)) eb = eb.presDUneMaison;
             const cb = eb && this.rem.copie(eb);
             if (!cb) continue;
             cb.objet.position.copy(k.position); cb.objet.rotation.copy(k.rotation);

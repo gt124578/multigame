@@ -21,7 +21,7 @@ export const R = {
   soleil: [1.16, 1.05, 0.84],   // couleur de ce qui est au soleil : chaude
   nuages: 0.1,         // force des ombres de nuages
   brume: 0.3,          // voile chaud qui vient du coin de la lumière
-  sapin: 0.7,          // échelle du modèle de sapin (1 unité = 1 case)
+  sapin: 0.6,          // échelle du modèle de sapin (1 unité = 1 case) : Sapin_fin, 3,1 m de haut, 1,27 m de large
   volume: true,        // hautes herbes, conifères, rebords et fleurs en volume ; sol peint
   vent: 1,             // amplitude du vent (0 = immobile)
   rafales: 0.07,       // éclat des rafales sur les hautes herbes
@@ -428,12 +428,14 @@ let KIT = null;
  * Le kit fait dans Blender (`modeles/essai/*.glb`, 1 unité = 1 case, origine au pied, lumière déjà peinte dans la
  * texture) : il remplace les objets écrits par le programme. Un fichier absent : l'objet du programme reste.
  */
-const FICHIERS = { sapin: [0.5, 0.0035, true, 1.12], Herbe_haute_ronde: [0.6, 0.12, false, 1.5], Herbe_haute_double: [0.6, 0.12, false, 1.5], Herbe_touffe: [0.9, 0.5, false, 1.9],
+const FICHIERS = { sapin: [0.5, 0.0035, true, 1.0], Herbe_haute_ronde: [0.6, 0.12, false, 1.5], Herbe_haute_double: [0.6, 0.12, false, 1.5], Herbe_touffe: [0.9, 0.5, false, 1.9],
   Fleurs_blanches: [1, 0.8, false], Fleurs_orange: [1, 0.8, false], Fleurs_melange: [1, 0.8, false], Paquerettes: [1, 0.8, false], Boutons_or: [1, 0.8, false],
   Trefle_fleuri: [1, 0.3, false], Trefle: [1, 0, false], Pissenlit: [1, 0.3, false],
   Baton_court: [1, 0, false], Baton_droit: [1, 0, false], Baton_fourche: [1, 0, false], Baton_rameau: [1, 0, false],
   Souche_coupee: [0.8, 0, true], Souche_cassee: [0.8, 0, true], Demi_tronc: [0.8, 0, true], Ecorce: [0.8, 0, true], Tronc_branchu: [0.8, 0, true], Tronc_creux: [0.8, 0, true],
   Lierre_cascade: [0.6, 0, false], Lierre_rideau: [0.6, 0, false] };
+/** le sapin du remake : le Sapin_v2 élancé (62 % de la largeur), comme ceux de l'essai de la Route 29 */
+const FICHIER_DE = { sapin: 'Sapin_fin' };
 /** le mobilier fait dans Blender (modeles/batiments/) que le remake pose à la place de dessins du jeu : clôtures, tulipes */
 const MOBILIER = { Cloture_section: [0.85, 0, true], Cloture_poteau: [0.85, 0, true],
   Tulipes_roses: [1, 0.6, false], Tulipes_rouges: [1, 0.6, false], Tulipes_jaunes: [1, 0.6, false], Tulipes_orange: [1, 0.6, false],
@@ -441,7 +443,7 @@ const MOBILIER = { Cloture_section: [0.85, 0, true], Cloture_poteau: [0.85, 0, t
 export function chargerKit(pret) {
   const k = kit(), noms = [...Object.keys(FICHIERS), ...Object.keys(MOBILIER)]; let reste = noms.length; k.glb = {};
   const fin = () => { if (--reste === 0) pret?.(); };
-  for (const nom of noms) new GLTFLoader().load(new URL(MOBILIER[nom] ? `../modeles/batiments/${nom}.glb` : `../modeles/essai/${nom}.glb`, import.meta.url).href, (gl) => {
+  for (const nom of noms) new GLTFLoader().load(new URL(MOBILIER[nom] ? `../modeles/batiments/${nom}.glb` : `../modeles/essai/${FICHIER_DE[nom] || nom}.glb`, import.meta.url).href, (gl) => {
     let src = null; gl.scene.updateMatrixWorld(true); gl.scene.traverse((o) => { if (o.isMesh && !src) src = o; });
     if (src) {
       const g = src.geometry.clone().applyMatrix4(src.matrixWorld), p = g.getAttribute('position'), H = new Float32Array(p.count);
@@ -525,22 +527,34 @@ function lignesCloture(mesh) {
   return out;
 }
 
-/** rayon du pied du sapin du kit à l'échelle 1 (deux fois : diamètre ; un peu moins pour laisser les pointes se frôler) */
-const RAYON_SAPIN = 2.9;
+/** largeur du sapin du kit (Sapin_fin) à l'échelle 1 : deux sapins voisins ne se touchent pas si e × RAYON_SAPIN < distance */
+const RAYON_SAPIN = 2.11;
 /**
- * Les arbres du jeu sont des panneaux serrés qui se chevauchent : en volume, ils se traverseraient. On garde un arbre
- * seulement s'il est à plus de 2 cases de ceux déjà gardés (ordre tiré au hasard, mais toujours le même), et chacun
- * retient la distance de son plus proche voisin (4e valeur) pour sa taille.
+ * Les arbres du jeu sont des panneaux serrés qui se chevauchent : en volume, ils se traverseraient. On les range en
+ * quinconce (une rangée par case, un arbre toutes les deux cases, décalé d'une case d'une rangée à l'autre) : chaque
+ * arbre a ses voisins à 1,41 case au moins. Un arbre retient la distance de son plus proche voisin (4e valeur).
  */
-function espacer(liste) {
-  const ordre = liste.map((p, i) => [hash(Math.round(p[0] * 10), Math.round(p[2] * 10), 77), p]).sort((a, b) => a[0] - b[0]).map((a) => a[1]);
-  const grille = new Map(), cle = (x, z) => Math.floor(x / 2) + ',' + Math.floor(z / 2), gardes = [];
-  const voisins = (x, z) => { const out = []; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) out.push(...(grille.get((Math.floor(x / 2) + a) + ',' + (Math.floor(z / 2) + b)) || [])); return out; };
-  for (const p of ordre) {
-    if (voisins(p[0], p[2]).some((q) => Math.hypot(q[0] - p[0], (q[2] - p[2]) * 1.1) < 2.0)) continue;
-    const k = cle(p[0], p[2]); if (!grille.has(k)) grille.set(k, []); grille.get(k).push(p); gardes.push(p);
+function quinconce(liste) {
+  const pris = new Map();
+  for (const [x, y, z] of liste) {
+    const r = Math.round(z), dec = ((r % 2) + 2) % 2, xs = Math.round((x - dec) / 2) * 2 + dec, cle = xs + ',' + r;
+    if (!pris.has(cle)) pris.set(cle, [xs, y, r]);
   }
-  return gardes.map((p) => { let d = 4; for (const q of voisins(p[0], p[2])) if (q !== p) d = Math.min(d, Math.hypot(q[0] - p[0], q[2] - p[2])); return [p[0], p[1], p[2], d]; });
+  // les trous au milieu de la forêt (le jeu pose ses rangées toutes les deux cases) : une place entourée d'au moins
+  // trois arbres sur ses quatre voisins en diagonale reçoit un arbre aussi
+  const DIAG = [[1, 1], [-1, 1], [1, -1], [-1, -1]], ajouts = new Map();
+  for (const [x, , z] of pris.values()) for (const [a, b] of DIAG) {
+    const px = x + a, pz = z + b, cle = px + ',' + pz;
+    if (pris.has(cle) || ajouts.has(cle)) continue;
+    const v = DIAG.map(([c, d]) => pris.get((px + c) + ',' + (pz + d))).filter(Boolean);
+    if (v.length >= 3) ajouts.set(cle, [px, v.reduce((m, q) => m + q[1], 0) / v.length, pz]);
+  }
+  for (const [k, v] of ajouts) pris.set(k, v);
+  return [...pris.values()].map(([x, y, z]) => {
+    let d = 4;
+    for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]) if (pris.has((x + a) + ',' + (z + b))) d = Math.min(d, Math.hypot(a, b));
+    return [x, y, z, d];
+  });
 }
 
 /** cases couvertes par les triangles d'un mesh de la carte (coordonnées de la carte : −16 … 16) */
@@ -646,10 +660,10 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
   } else if (hautes.length) g.add(semis(k.haute, k.mHaute, hautes));
   if (K.Herbe_touffe) for (const [x, y, z, rot, e] of touffes) pose('Herbe_touffe', [x, y, z, rot, 0.5 + 0.35 * e]);
   else if (touffes.length) g.add(semis(k.petite, k.mPetite, touffes));
-  const arb = espacer(local(arbres)), ea = K.sapin ? R.sapin : 1;
+  const arb = quinconce(local(arbres)), ea = K.sapin ? R.sapin : 1;
   if (arb.length) {
     // chaque sapin est réduit s'il le faut pour que sa jupe ne rentre pas dans celle du plus proche voisin
-    const l = arb.map(([x, y, z, dv]) => { const e = Math.min(ea * (0.92 + 0.14 * hash(x * 3, z * 5)), dv / RAYON_SAPIN); return [x, y, z, hash(x * 7, z * 7) * TAU, e, e * (1.02 + 0.16 * hash(x * 5, z * 3))]; });
+    const l = arb.map(([x, y, z, dv]) => { const e = Math.min(ea * (0.93 + 0.12 * hash(x * 3, z * 5)), dv * 0.97 / RAYON_SAPIN); return [x + (hash(x, z, 91) - 0.5) * 0.12, y, z + (hash(x, z, 92) - 0.5) * 0.1, hash(x * 7, z * 7) * TAU, e, e * (1.0 + 0.18 * hash(x * 5, z * 3))]; });
     if (K.sapin) tas.sapin = l; else g.add(semis(k.conifere, k.mArbre, l));
   }
   for (const [nom, gf, kn] of [['flower01', k.orange, 'Fleurs_orange'], ['flower02', k.blanche, 'Fleurs_blanches']]) if (fleurs[nom].length) {
