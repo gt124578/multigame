@@ -38,16 +38,7 @@
       "_jeu": "en_h01b"
     },
     "20": "batiments/Maison_joueur.glb",
-    "21": {
-      "fichier": "batiments/Labo_observatoire.glb",
-      "echelle": 0.722,
-      "decalage": [
-        -2.033,
-        0.473,
-        0
-      ],
-      "_jeu": "wk_labo"
-    },
+    "21": "batiments/Labo.glb",
     "22": "batiments/Maison_A.glb",
     "23": "batiments/Maison_B.glb",
     "27": {
