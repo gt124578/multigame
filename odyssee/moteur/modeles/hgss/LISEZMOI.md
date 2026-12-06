@@ -35,3 +35,11 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 | `Arche_Ligue.glb` | 147 (pke_gate) |
 | `Poste_garde_Pokeathlon.glb` | 181 (poke_c_gate) |
 | `Gare_maritime.glb` | 167 (as_aquagate, Oliville) |
+| `Lampadaire_bleu.glb` | 95 (ko_light), 248 (as_light) |
+| `Lanterne_Rosalia.glb` | 227 (en_light) |
+| `Drapeau_Doublonville.glb` | 96 (ko_flag) |
+| `Guirlande_fanions.glb` | 121 (as_hata, Oliville) |
+| `Banc_parasol.glb` | 115 (as_bench, Oliville) |
+| `Voilier.glb` | 119 (as_yacht, port d'Oliville) |
+| `Portique_lumineux.glb` | 303 (cl_stbg, Kanto) |
+| `Reverbere_Jadielle.glb` | 329 (tkwa_sl ; pied 2,88 m sous l'origine, comme le modèle du jeu) |

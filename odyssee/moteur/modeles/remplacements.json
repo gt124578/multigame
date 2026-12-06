@@ -358,6 +358,14 @@
       ],
       "_jeu": "ko_h03"
     },
+    "95": {
+      "fichier": "hgss/Lampadaire_bleu.glb",
+      "_jeu": "ko_light"
+    },
+    "96": {
+      "fichier": "hgss/Drapeau_Doublonville.glb",
+      "_jeu": "ko_flag"
+    },
     "101": {
       "fichier": "batiments/Maison_parisienne_2.glb",
       "echelle": 0.96,
@@ -415,6 +423,18 @@
     "111": {
       "fichier": "hgss/Arene_Oliville.glb",
       "_jeu": "as_gym"
+    },
+    "115": {
+      "fichier": "hgss/Banc_parasol.glb",
+      "_jeu": "as_bench"
+    },
+    "119": {
+      "fichier": "hgss/Voilier.glb",
+      "_jeu": "as_yacht"
+    },
+    "121": {
+      "fichier": "hgss/Guirlande_fanions.glb",
+      "_jeu": "as_hata"
     },
     "132": {
       "fichier": "batiments/Maison_verte.glb",
@@ -484,6 +504,10 @@
       "fichier": "hgss/Arene_Carmin.glb",
       "_jeu": "kbc_gym"
     },
+    "227": {
+      "fichier": "hgss/Lanterne_Rosalia.glb",
+      "_jeu": "en_light"
+    },
     "236": {
       "fichier": "batiments/Maison_parisienne.glb",
       "echelle": 1.0,
@@ -525,6 +549,10 @@
     "247": {
       "fichier": "hgss/Poste_garde_EO.glb",
       "_jeu": "kn_gate_b"
+    },
+    "248": {
+      "fichier": "hgss/Lampadaire_bleu.glb",
+      "_jeu": "as_light"
     },
     "250": {
       "fichier": "hgss/Arene_Safrania.glb",
@@ -682,6 +710,10 @@
       "fichier": "hgss/Arene_Parmanie.glb",
       "_jeu": "sk_gym"
     },
+    "303": {
+      "fichier": "hgss/Portique_lumineux.glb",
+      "_jeu": "cl_stbg"
+    },
     "308": {
       "fichier": "hgss/Poste_garde_Kanto_O.glb",
       "_jeu": "kn_gate_l"
@@ -743,6 +775,10 @@
     "318": {
       "fichier": "hgss/Arene_Jadielle.glb",
       "_jeu": "to_gym"
+    },
+    "329": {
+      "fichier": "hgss/Reverbere_Jadielle.glb",
+      "_jeu": "tkwa_sl"
     },
     "335": {
       "fichier": "batiments/Maison_bleue.glb",
