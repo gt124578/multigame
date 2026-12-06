@@ -439,11 +439,11 @@ const FICHIER_DE = { sapin: 'Sapin_fin' };
 /** le mobilier fait dans Blender (modeles/batiments/) que le remake pose à la place de dessins du jeu : clôtures, tulipes */
 const MOBILIER = { Cloture_section: [0.85, 0, true], Cloture_poteau: [0.85, 0, true],
   Tulipes_roses: [1, 0.6, false], Tulipes_rouges: [1, 0.6, false], Tulipes_jaunes: [1, 0.6, false], Tulipes_orange: [1, 0.6, false],
-  Tulipes_violettes: [1, 0.6, false], Tulipes_melange: [1, 0.6, false] };
+  Tulipes_violettes: [1, 0.6, false], Tulipes_melange: [1, 0.6, false], Grand_arbre: [0.6, 0.0025, true, 1.0, 'hgss'] };
 export function chargerKit(pret) {
   const k = kit(), noms = [...Object.keys(FICHIERS), ...Object.keys(MOBILIER)]; let reste = noms.length; k.glb = {};
   const fin = () => { if (--reste === 0) pret?.(); };
-  for (const nom of noms) new GLTFLoader().load(new URL(MOBILIER[nom] ? `../modeles/batiments/${nom}.glb` : `../modeles/essai/${FICHIER_DE[nom] || nom}.glb`, import.meta.url).href, (gl) => {
+  for (const nom of noms) new GLTFLoader().load(new URL(MOBILIER[nom] ? `../modeles/${MOBILIER[nom][4] || 'batiments'}/${nom}.glb` : `../modeles/essai/${FICHIER_DE[nom] || nom}.glb`, import.meta.url).href, (gl) => {
     let src = null; gl.scene.updateMatrixWorld(true); gl.scene.traverse((o) => { if (o.isMesh && !src) src = o; });
     if (src) {
       const g = src.geometry.clone().applyMatrix4(src.matrixWorld), p = g.getAttribute('position'), H = new Float32Array(p.count);
@@ -574,12 +574,22 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
   const g = new THREE.Group(), k = kit();
   if (!R.volume) return g;
   const arbres = [], fleurs = { flower01: [], flower02: [] }, chemin = new Set(), herbeSol = new Set(), sableC = new Map(), solMeshes = [];
-  const clotures = [], rivages = [], tulipes = [];
+  const clotures = [], rivages = [], tulipes = [], grandsArbres = [];
   for (const sol of carte.children) if (sol.userData.sol) sol.traverse((o) => {
     if (!o.isMesh) return;
     const nom = o.userData.rem || o.userData.tex || '';
     // clôtures blanches du jeu : les clôtures de bois faites dans Blender les remplacent (si le kit les a)
     if (/^fence/.test(nom) && kit().glb?.Cloture_section) { clotures.push(...lignesCloture(o)); o.visible = false; return; }
+    // arbres uniques des villes (le grand arbre de l'île de Mauville…) : un panneau du jeu → le grand feuillu en volume
+    if (/^tree_[a-z]{2}\d/.test(nom) && kit().glb?.Grand_arbre) {
+      const p = o.geometry.getAttribute('position');
+      for (let q = 0; q + 6 <= p.count; q += 6) {
+        let x1 = Infinity, x2 = -Infinity, y1 = Infinity, zp = 0;
+        for (let i = q; i < q + 6; i++) { x1 = Math.min(x1, p.getX(i)); x2 = Math.max(x2, p.getX(i)); if (p.getY(i) < y1) { y1 = p.getY(i); zp = p.getZ(i); } }
+        grandsArbres.push([(x1 + x2) / 2, y1 - 0.5, zp - 0.45, (x2 - x1) / 3.9]);
+      }
+      o.visible = false; return;
+    }
     // parterres de tulipes du jeu (un panneau par case, le pied au bord sud) : des touffes de tulipes en volume
     if (nom === 'yo_sp1' && kit().glb?.Tulipes_roses) {
       const p = o.geometry.getAttribute('position');
@@ -651,12 +661,14 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
   }
   const local = (l) => l.map(([x, y, z, ...r]) => [x + cx, y, z + cy, ...r]);
   const K = k.glb || {}, tas = {}, pose = (nom, e) => (tas[nom] ||= []).push(e), TAU = 6.2832;
-  // hautes herbes : une grosse touffe du kit par case (deux modèles alternés), sinon les touffes du programme
+  // hautes herbes : trois touffes du kit par case (deux modèles alternés), sinon les touffes du programme
   if (K.Herbe_haute_ronde && K.Herbe_haute_double) {
     const vues = new Set();
     for (const [x, y, z] of hautes) { const cle = Math.floor(x) + ',' + Math.floor(z); if (vues.has(cle)) continue; vues.add(cle);
       const X = Math.floor(x), Z = Math.floor(z), r = hash(X, Z, 1);
-      for (let i = 0; i < 2; i++) pose((r < 0.5) === (i === 0) ? 'Herbe_haute_ronde' : 'Herbe_haute_double', [X + 0.3 + 0.4 * i + (hash(X, Z, 2 + i) - 0.5) * 0.14, y, Z + 0.3 + 0.4 * ((i + X + Z) & 1) + (hash(X, Z, 12 + i) - 0.5) * 0.14, hash(X, Z, 4 + i) * TAU, 0.62 + 0.08 * hash(X, Z, 6 + i), 1.05 + 0.3 * hash(X, Z, 8 + i)]); }
+      // trois touffes par case en triangle (la pointe alterne d'une case à l'autre) : un tapis dense, sans trou
+      const P3 = (X + Z) & 1 ? [[0.25, 0.28], [0.75, 0.3], [0.5, 0.78]] : [[0.5, 0.22], [0.24, 0.72], [0.76, 0.74]];
+      P3.forEach(([a, b], i) => pose((r < 0.5) === (i % 2 === 0) ? 'Herbe_haute_ronde' : 'Herbe_haute_double', [X + a + (hash(X, Z, 2 + i) - 0.5) * 0.1, y, Z + b + (hash(X, Z, 12 + i) - 0.5) * 0.1, hash(X, Z, 4 + i) * TAU, 0.64 + 0.08 * hash(X, Z, 6 + i), 1.1 + 0.25 * hash(X, Z, 8 + i)])); }
   } else if (hautes.length) g.add(semis(k.haute, k.mHaute, hautes));
   if (K.Herbe_touffe) for (const [x, y, z, rot, e] of touffes) pose('Herbe_touffe', [x, y, z, rot, 0.5 + 0.35 * e]);
   else if (touffes.length) g.add(semis(k.petite, k.mPetite, touffes));
@@ -702,6 +714,7 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
       for (let i = 0; i <= n; i++) { const t = i / n; poteau(cx + ax + (bx - ax) * t, y, cy + az + (bz - az) * t); }
     }
   }
+  for (const [x, y, z, e] of grandsArbres) pose('Grand_arbre', [cx + x, y, cy + z, hash(x, z, 5) * TAU, e]);
   // tulipes : quatre grosses touffes par case, couleurs par taches (rose et orange surtout, comme le jeu)
   const TU = ['Tulipes_roses', 'Tulipes_orange', 'Tulipes_roses', 'Tulipes_melange', 'Tulipes_orange', 'Tulipes_rouges', 'Tulipes_violettes', 'Tulipes_jaunes'];
   for (const [x, y, z] of tulipes) {

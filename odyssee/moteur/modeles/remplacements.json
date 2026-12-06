@@ -16,7 +16,10 @@
       ],
       "_jeu": "en_fs"
     },
-    "2": "batiments/Centre_soins.glb",
+    "2": {
+      "fichier": "hgss/Centre_pokemon.glb",
+      "_jeu": "en_pc"
+    },
     "11": {
       "fichier": "batiments/Chaumiere.glb",
       "echelle": 0.943,
@@ -205,7 +208,10 @@
       ],
       "_jeu": "fs"
     },
-    "40": "batiments/Centre_soins.glb",
+    "40": {
+      "fichier": "hgss/Centre_pokemon.glb",
+      "_jeu": "pc"
+    },
     "41": {
       "fichier": "batiments/Maison_ronde.glb",
       "echelle": 0.744,
@@ -284,7 +290,10 @@
       "fichier": "hgss/Pont_arche.glb",
       "_jeu": "kk_bridge"
     },
-    "62": "batiments/Centre_soins.glb",
+    "62": {
+      "fichier": "hgss/Centre_pokemon.glb",
+      "_jeu": "kk_pc"
+    },
     "63": {
       "fichier": "batiments/Boutique.glb",
       "echelle": 0.68,
