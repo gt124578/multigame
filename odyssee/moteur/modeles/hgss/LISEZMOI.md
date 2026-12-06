@@ -59,5 +59,13 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 | `Tour_Cendree.glb` | 8 (en_yake, Rosalia) |
 | `Theatre_Rosalia.glb` | 10 (en_kabu) |
 | `Maison_Rosalia.glb` | 6 (en_sekia) |
+| `Source_rocher.glb` | 18 (en_sp1, Rosalia) |
+| `Puits_Ramoloss.glb` | 48 (hw_ido, Écorcia) |
+| `Pile_bois.glb` | 93 (hw_maki) |
+| `Sechoir_Irisia.glb` | 106 (tn_dried) |
+| `Phare_Oliville.glb` | 110 (as_toudai) |
+| `Restaurant_Oliville.glb` | 118 (as_restaurant) |
+| `Ferme_Meumeu.glb` | 112 (r39_moumou, route 39) |
+| `Silo_ferme.glb` | 113 (r39_naya, route 39) |
 
 Réverbères de Kanto (329 à 334) : pied 2,88 m sous l'origine comme le modèle du jeu, et `decalage` [0, 0.5, 0] parce que le fût du jeu est 0,5 m derrière l'origine.

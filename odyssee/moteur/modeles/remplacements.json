@@ -64,6 +64,10 @@
       ],
       "_jeu": "en_h01b"
     },
+    "18": {
+      "fichier": "hgss/Source_rocher.glb",
+      "_jeu": "en_sp1"
+    },
     "20": "batiments/Maison_joueur.glb",
     "21": "batiments/Labo.glb",
     "22": "batiments/Maison_A.glb",
@@ -278,6 +282,10 @@
       ],
       "_jeu": "hw_h02"
     },
+    "48": {
+      "fichier": "hgss/Puits_Ramoloss.glb",
+      "_jeu": "hw_ido"
+    },
     "51": {
       "fichier": "batiments/Parterre_tulipes.glb",
       "_jeu": "yo_sp1"
@@ -406,6 +414,10 @@
       "fichier": "hgss/Terminal_mondial.glb",
       "_jeu": "ko_wifi"
     },
+    "93": {
+      "fichier": "hgss/Pile_bois.glb",
+      "_jeu": "hw_maki"
+    },
     "95": {
       "fichier": "hgss/Lampadaire_bleu.glb",
       "_jeu": "ko_light"
@@ -454,6 +466,10 @@
       ],
       "_jeu": "tn_photo"
     },
+    "106": {
+      "fichier": "hgss/Sechoir_Irisia.glb",
+      "_jeu": "tn_dried"
+    },
     "108": {
       "fichier": "hgss/Arene_Irisia.glb",
       "_jeu": "tn_gym"
@@ -468,13 +484,29 @@
       ],
       "_jeu": "as_h01"
     },
+    "110": {
+      "fichier": "hgss/Phare_Oliville.glb",
+      "_jeu": "as_toudai"
+    },
     "111": {
       "fichier": "hgss/Arene_Oliville.glb",
       "_jeu": "as_gym"
     },
+    "112": {
+      "fichier": "hgss/Ferme_Meumeu.glb",
+      "_jeu": "r39_moumou"
+    },
+    "113": {
+      "fichier": "hgss/Silo_ferme.glb",
+      "_jeu": "r39_naya"
+    },
     "115": {
       "fichier": "hgss/Banc_parasol.glb",
       "_jeu": "as_bench"
+    },
+    "118": {
+      "fichier": "hgss/Restaurant_Oliville.glb",
+      "_jeu": "as_restaurant"
     },
     "119": {
       "fichier": "hgss/Voilier.glb",
