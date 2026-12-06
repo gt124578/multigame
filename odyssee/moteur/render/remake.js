@@ -194,6 +194,21 @@ export function preparer(mesh, nom = '', o = {}) {
   mat.needsUpdate = true;
 }
 
+/**
+ * l'image d'arbre du jeu est-elle un sapin ? Les cartes de Johto et de la plupart de Kanto ont des sapins (le pied du
+ * dessin touche le bas de l'image : un tronc) ; quelques routes de Kanto (route 22…) ont sous le même nom des feuillus
+ * ronds, sans tronc en bas : on les laisse tels quels plutôt que d'y planter des sapins.
+ */
+const SAPINS = new WeakMap();
+function estSapin(t) {
+  const d = t?.image?.data;
+  if (!d) return true;
+  if (SAPINS.has(t)) return SAPINS.get(t);
+  const { width: w, height: h } = t.image, y = Math.floor(0.9 * h);
+  let n = 0; for (let x = 0; x < w; x++) if (d[4 * (y * w + x) + 3] > 128) n++;
+  const r = n / w > 0.04; SAPINS.set(t, r); return r;
+}
+
 /** les deux couleurs dominantes d'une tuile de raccord (deux moyennes), en linéaire : la plus sombre d'abord */
 function deuxCouleurs(d) {
   const n = d.length / 4, lum = (i) => 0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2];
@@ -605,7 +620,7 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
       const p = o.geometry.getAttribute('position'); let bas = Infinity; for (let i = 0; i < p.count; i++) bas = Math.min(bas, p.getY(i));
       rivages.push([o, bas]); casesDe(o, (x, z) => sableC.set(x + ',' + z, 1)); return;
     }
-    if (CONIFERE.test(nom)) {
+    if (CONIFERE.test(nom) && estSapin(o.material?.map)) {
       // un panneau = deux triangles ; sa largeur dit combien d'arbres il montre (un arbre = deux cases)
       const p = o.geometry.getAttribute('position');
       for (let q = 0; q + 6 <= p.count; q += 6) {
