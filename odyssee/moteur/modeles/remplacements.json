@@ -20,6 +20,10 @@
       "fichier": "hgss/Centre_pokemon.glb",
       "_jeu": "en_pc"
     },
+    "5": {
+      "fichier": "hgss/Arene_Rosalia.glb",
+      "_jeu": "en_gym"
+    },
     "11": {
       "fichier": "batiments/Chaumiere.glb",
       "echelle": 0.943,
@@ -226,6 +230,10 @@
       "fichier": "hgss/Arene_Mauville.glb",
       "_jeu": "kk_gym"
     },
+    "45": {
+      "fichier": "hgss/Arene_Ecorcia.glb",
+      "_jeu": "hw_gym"
+    },
     "46": {
       "fichier": "batiments/Chaumiere.glb",
       "echelle": 1.0,
@@ -304,6 +312,10 @@
       ],
       "_jeu": "kk_fs"
     },
+    "80": {
+      "fichier": "hgss/Arene_Doublonville.glb",
+      "_jeu": "ko_gym"
+    },
     "81": {
       "fichier": "batiments/Maison_A.glb",
       "echelle": 0.847,
@@ -374,6 +386,10 @@
       ],
       "_jeu": "tn_photo"
     },
+    "108": {
+      "fichier": "hgss/Arene_Irisia.glb",
+      "_jeu": "tn_gym"
+    },
     "109": {
       "fichier": "batiments/Maison_ronde.glb",
       "echelle": 0.739,
@@ -383,6 +399,10 @@
         0
       ],
       "_jeu": "as_h01"
+    },
+    "111": {
+      "fichier": "hgss/Arene_Oliville.glb",
+      "_jeu": "as_gym"
     },
     "132": {
       "fichier": "batiments/Maison_verte.glb",
@@ -403,6 +423,14 @@
         0
       ],
       "_jeu": "ch_h01"
+    },
+    "138": {
+      "fichier": "hgss/Arene_Acajou.glb",
+      "_jeu": "ch_gym"
+    },
+    "139": {
+      "fichier": "hgss/Arene_Ebenelle.glb",
+      "_jeu": "fu_gym"
     },
     "215": {
       "fichier": "batiments/Maison_colombage.glb",
