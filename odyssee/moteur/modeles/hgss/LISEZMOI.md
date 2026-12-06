@@ -6,8 +6,8 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 
 | Fichier | Remplace (n° du jeu) |
 |---|---|
-| `Poste_garde_NS.glb` | 35 (gate_a, poste de garde nord-sud) |
-| `Poste_garde_EO.glb` | 36 (gate_b, poste de garde est-ouest) |
+| `Poste_garde_NS.glb` | 35 (gate_a, poste de garde nord-sud), 246 (kn_gate_a) |
+| `Poste_garde_EO.glb` | 36 (gate_b, poste de garde est-ouest), 3 (en_gate01), 247 (kn_gate_b) |
 | `Arene_Mauville.glb` | 44 (kk_gym, Mauville) |
 | `Arene_Ecorcia.glb` | 45 (hw_gym, Écorcia) |
 | `Arene_Doublonville.glb` | 80 (ko_gym, Doublonville) |
@@ -28,3 +28,10 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 | `Lanterne_pierre.glb` | 55 (kk_tourou) |
 | `Ecole_dresseurs.glb` | 58 (kk_school) |
 | `Pont_arche.glb` | 59 (kk_bridge) |
+| `Portail_Rosalia.glb` | 4 (en_gate02) |
+| `Grand_poste_garde.glb` | 42 (kn_gate ; la porte 151 du jeu est cachée) |
+| `Poste_garde_Kanto_O.glb` | 308 (kn_gate_l) |
+| `Poste_garde_Kanto_E.glb` | 309 (kn_gate_r) |
+| `Arche_Ligue.glb` | 147 (pke_gate) |
+| `Poste_garde_Pokeathlon.glb` | 181 (poke_c_gate) |
+| `Gare_maritime.glb` | 167 (as_aquagate, Oliville) |

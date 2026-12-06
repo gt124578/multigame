@@ -20,6 +20,14 @@
       "fichier": "hgss/Centre_pokemon.glb",
       "_jeu": "en_pc"
     },
+    "3": {
+      "fichier": "hgss/Poste_garde_EO.glb",
+      "_jeu": "en_gate01"
+    },
+    "4": {
+      "fichier": "hgss/Portail_Rosalia.glb",
+      "_jeu": "en_gate02"
+    },
     "5": {
       "fichier": "hgss/Arene_Rosalia.glb",
       "_jeu": "en_gym"
@@ -225,6 +233,10 @@
         0
       ],
       "_jeu": "kn_h01"
+    },
+    "42": {
+      "fichier": "hgss/Grand_poste_garde.glb",
+      "_jeu": "kn_gate"
     },
     "44": {
       "fichier": "hgss/Arene_Mauville.glb",
@@ -436,6 +448,18 @@
       "fichier": "hgss/Ligue_Pokemon.glb",
       "_jeu": "pke_league"
     },
+    "147": {
+      "fichier": "hgss/Arche_Ligue.glb",
+      "_jeu": "pke_gate"
+    },
+    "167": {
+      "fichier": "hgss/Gare_maritime.glb",
+      "_jeu": "as_aquagate"
+    },
+    "181": {
+      "fichier": "hgss/Poste_garde_Pokeathlon.glb",
+      "_jeu": "poke_c_gate"
+    },
     "215": {
       "fichier": "batiments/Maison_colombage.glb",
       "echelle": 0.728,
@@ -493,6 +517,14 @@
     "245": {
       "fichier": "hgss/Arene_Celadopole.glb",
       "_jeu": "ta_gym"
+    },
+    "246": {
+      "fichier": "hgss/Poste_garde_NS.glb",
+      "_jeu": "kn_gate_a"
+    },
+    "247": {
+      "fichier": "hgss/Poste_garde_EO.glb",
+      "_jeu": "kn_gate_b"
     },
     "250": {
       "fichier": "hgss/Arene_Safrania.glb",
@@ -649,6 +681,14 @@
     "300": {
       "fichier": "hgss/Arene_Parmanie.glb",
       "_jeu": "sk_gym"
+    },
+    "308": {
+      "fichier": "hgss/Poste_garde_Kanto_O.glb",
+      "_jeu": "kn_gate_l"
+    },
+    "309": {
+      "fichier": "hgss/Poste_garde_Kanto_E.glb",
+      "_jeu": "kn_gate_r"
     },
     "312": {
       "fichier": "batiments/Maison_joueur.glb",
