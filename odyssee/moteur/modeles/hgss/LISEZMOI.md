@@ -95,5 +95,13 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 | `Maison_coupole.glb` | 282 (si_temp) |
 | `Centrale.glb` | 283 (kn_power) |
 | `Musee_Argenta.glb` | 293 (nbc_msem) |
+| `Souterrain_ouvert.glb` / `Souterrain_ferme.glb` | 290 (kn_chika), 339 (kn_chika_x) |
+| `Parc_des_amis.glb` | 295 (se_palpark) |
+| `Maison_dresseurs.glb` | 317 (to_trainer, Jadielle) |
+| `Anemometre.glb` | 291 (a13_anemo, route 13) |
+| `Brasero.glb` | 328 (msp_f) |
+| `Accueil_Safari.glb` | 171 (msg_gtmn ; la porte 185 du jeu est cachée) |
+| `Arche_Safari.glb` | 172 (msg_gtob) |
+| `Etal_bleu_A.glb`, `Etal_rose_A.glb`, `Etal_rose_B.glb`, `Etal_bleu_B.glb` | 173 à 176 (msg_tn01 à tn04) |
 
 Réverbères de Kanto (329 à 334) : pied 2,88 m sous l'origine comme le modèle du jeu, et `decalage` [0, 0.5, 0] parce que le fût du jeu est 0,5 m derrière l'origine.

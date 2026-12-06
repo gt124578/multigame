@@ -620,6 +620,30 @@
       "fichier": "hgss/Gare_maritime.glb",
       "_jeu": "as_aquagate"
     },
+    "171": {
+      "fichier": "hgss/Accueil_Safari.glb",
+      "_jeu": "msg_gtmn"
+    },
+    "172": {
+      "fichier": "hgss/Arche_Safari.glb",
+      "_jeu": "msg_gtob"
+    },
+    "173": {
+      "fichier": "hgss/Etal_bleu_A.glb",
+      "_jeu": "msg_tn01"
+    },
+    "174": {
+      "fichier": "hgss/Etal_rose_A.glb",
+      "_jeu": "msg_tn02"
+    },
+    "175": {
+      "fichier": "hgss/Etal_rose_B.glb",
+      "_jeu": "msg_tn03"
+    },
+    "176": {
+      "fichier": "hgss/Etal_bleu_B.glb",
+      "_jeu": "msg_tn04"
+    },
     "181": {
       "fichier": "hgss/Poste_garde_Pokeathlon.glb",
       "_jeu": "poke_c_gate"
@@ -878,6 +902,14 @@
       "fichier": "hgss/Arene_Azuria.glb",
       "_jeu": "ha_gym"
     },
+    "290": {
+      "fichier": "hgss/Souterrain_ouvert.glb",
+      "_jeu": "kn_chika"
+    },
+    "291": {
+      "fichier": "hgss/Anemometre.glb",
+      "_jeu": "a13_anemo"
+    },
     "292": {
       "fichier": "batiments/Maison_bleue.glb",
       "echelle": 0.745,
@@ -895,6 +927,10 @@
     "294": {
       "fichier": "hgss/Arene_Argenta.glb",
       "_jeu": "nbc_gym"
+    },
+    "295": {
+      "fichier": "hgss/Parc_des_amis.glb",
+      "_jeu": "se_palpark"
     },
     "297": {
       "fichier": "batiments/Maison_colombage.glb",
@@ -992,9 +1028,17 @@
       ],
       "_jeu": "to_h02"
     },
+    "317": {
+      "fichier": "hgss/Maison_dresseurs.glb",
+      "_jeu": "to_trainer"
+    },
     "318": {
       "fichier": "hgss/Arene_Jadielle.glb",
       "_jeu": "to_gym"
+    },
+    "328": {
+      "fichier": "hgss/Brasero.glb",
+      "_jeu": "msp_f"
     },
     "329": {
       "fichier": "hgss/Reverbere_Jadielle.glb",
@@ -1050,6 +1094,10 @@
         0
       ],
       "_jeu": "sinto_h01"
+    },
+    "339": {
+      "fichier": "hgss/Souterrain_ferme.glb",
+      "_jeu": "kn_chika_x"
     }
   },
   "portes": [
@@ -1079,6 +1127,7 @@
     151,
     164,
     166,
+    185,
     220,
     221,
     222,
