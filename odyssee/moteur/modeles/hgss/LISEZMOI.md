@@ -87,5 +87,13 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 | `Restaurant_Celadopole.glb` | 243 (ta_restaurant) |
 | `Manoir_Celadopole.glb` | 244 (ta_mansion) |
 | `Velos_Azuria.glb` | 278 (ha_cycle) |
+| `Dojo_combat.glb` | 255 (ybc_fgm, Safrania) |
+| `Gare_Magnetrain.glb` | 256 (ybc_lnr) |
+| `Sylphe_SARL.glb` | 257 (ybc_slf) |
+| `Maison_rose.glb` | 258 (ybc_mmc) |
+| `Tour_Radio_Kanto.glb` | 281 (si_radio, Lavanville) |
+| `Maison_coupole.glb` | 282 (si_temp) |
+| `Centrale.glb` | 283 (kn_power) |
+| `Musee_Argenta.glb` | 293 (nbc_msem) |
 
 Réverbères de Kanto (329 à 334) : pied 2,88 m sous l'origine comme le modèle du jeu, et `decalage` [0, 0.5, 0] parce que le fût du jeu est 0,5 m derrière l'origine.

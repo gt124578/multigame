@@ -782,6 +782,22 @@
       ],
       "_jeu": "ybc_h04"
     },
+    "255": {
+      "fichier": "hgss/Dojo_combat.glb",
+      "_jeu": "ybc_fgm"
+    },
+    "256": {
+      "fichier": "hgss/Gare_Magnetrain.glb",
+      "_jeu": "ybc_lnr"
+    },
+    "257": {
+      "fichier": "hgss/Sylphe_SARL.glb",
+      "_jeu": "ybc_slf"
+    },
+    "258": {
+      "fichier": "hgss/Maison_rose.glb",
+      "_jeu": "ybc_mmc"
+    },
     "272": {
       "fichier": "batiments/Maison_ronde.glb",
       "echelle": 0.707,
@@ -846,6 +862,18 @@
       ],
       "_jeu": "si_h01"
     },
+    "281": {
+      "fichier": "hgss/Tour_Radio_Kanto.glb",
+      "_jeu": "si_radio"
+    },
+    "282": {
+      "fichier": "hgss/Maison_coupole.glb",
+      "_jeu": "si_temp"
+    },
+    "283": {
+      "fichier": "hgss/Centrale.glb",
+      "_jeu": "kn_power"
+    },
     "284": {
       "fichier": "hgss/Arene_Azuria.glb",
       "_jeu": "ha_gym"
@@ -859,6 +887,10 @@
         0
       ],
       "_jeu": "nbc_h01"
+    },
+    "293": {
+      "fichier": "hgss/Musee_Argenta.glb",
+      "_jeu": "nbc_msem"
     },
     "294": {
       "fichier": "hgss/Arene_Argenta.glb",
