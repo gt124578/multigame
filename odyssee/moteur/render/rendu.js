@@ -200,6 +200,13 @@ export class Rendu {
     // carte de HGSS : son vrai modèle (sol, relief, eau, arbres) et ses bâtiments
     const th = M.blocs[by * M.lb + bx].decor.find((d) => d.type === 'terrain_hg');
     if (th && this.hg?.ok) {
+      // dessous du bloc (dehors) : une dalle couleur de terre loin sous la carte ; par les jours entre deux morceaux de
+      // relief (cartes voisines qui ne se raccordent pas, falaise ouverte), on voit de la terre et non le noir du fond
+      if (!M.zone(x0 + BLOC / 2, y0 + BLOC / 2)?.interieur) {
+        const d = new THREE.Mesh(this.dessousGeo ||= new THREE.PlaneGeometry(BLOC, BLOC).rotateX(-Math.PI / 2),
+          this.dessousMat ||= new THREE.MeshBasicMaterial({ color: 0x8a6446 }));
+        d.position.set(x0 + BLOC / 2, -8, y0 + BLOC / 2); d.userData.partage = true; g.add(d);
+      }
       // une carte refaite à la main (remplacements.json) : son modèle, et les bâtiments du jeu si on les garde
       const e = this.rem?.carte(th.carte, M.zone(x0 + BLOC / 2, y0 + BLOC / 2)?.id);
       const c = e && this.rem.copie(e);
