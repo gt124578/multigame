@@ -454,7 +454,11 @@ const FICHIER_DE = { sapin: 'Sapin_fin' };
 /** le mobilier fait dans Blender (modeles/batiments/) que le remake pose à la place de dessins du jeu : clôtures, tulipes */
 const MOBILIER = { Cloture_section: [0.85, 0, true], Cloture_poteau: [0.85, 0, true],
   Tulipes_roses: [1, 0.6, false], Tulipes_rouges: [1, 0.6, false], Tulipes_jaunes: [1, 0.6, false], Tulipes_orange: [1, 0.6, false],
-  Tulipes_violettes: [1, 0.6, false], Tulipes_melange: [1, 0.6, false], Grand_arbre: [0.6, 0.0025, true, 1.0, 'hgss'] };
+  Tulipes_violettes: [1, 0.6, false], Tulipes_melange: [1, 0.6, false], Grand_arbre: [0.6, 0.0025, true, 1.0, 'hgss'],
+  Rocher_mer: [0.8, 0, true, 1.0, 'hgss'], Rocher_mer_petit: [0.8, 0, true, 1.0, 'hgss'], Rocher_terre: [0.8, 0, true, 1.0, 'hgss'],
+  Rocher_grotte: [0.8, 0, true, 1.0, 'hgss'], Stalagmites: [0.8, 0, true, 1.0, 'hgss'] };
+/** rochers dessinés du jeu (panneaux penchés) → rochers en volume : modèle et largeur du panneau qu'il remplace (cases) */
+const ROCHES = { sea_rock: ['Rocher_mer', 2], sea_rock_m: ['Rocher_mer_petit', 1], rock01: ['Rocher_terre', 2], d_rock01: ['Rocher_grotte', 2], d_rock01s: ['Stalagmites', 1] };
 export function chargerKit(pret) {
   const k = kit(), noms = [...Object.keys(FICHIERS), ...Object.keys(MOBILIER)]; let reste = noms.length; k.glb = {};
   const fin = () => { if (--reste === 0) pret?.(); };
@@ -589,7 +593,7 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
   const g = new THREE.Group(), k = kit();
   if (!R.volume) return g;
   const arbres = [], fleurs = { flower01: [], flower02: [] }, chemin = new Set(), herbeSol = new Set(), sableC = new Map(), solMeshes = [];
-  const clotures = [], rivages = [], tulipes = [], grandsArbres = [];
+  const clotures = [], rivages = [], tulipes = [], grandsArbres = [], roches = [];
   for (const sol of carte.children) if (sol.userData.sol) sol.traverse((o) => {
     if (!o.isMesh) return;
     const nom = o.userData.rem || o.userData.tex || '';
@@ -602,6 +606,17 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
         let x1 = Infinity, x2 = -Infinity, y1 = Infinity, zp = 0;
         for (let i = q; i < q + 6; i++) { x1 = Math.min(x1, p.getX(i)); x2 = Math.max(x2, p.getX(i)); if (p.getY(i) < y1) { y1 = p.getY(i); zp = p.getZ(i); } }
         grandsArbres.push([(x1 + x2) / 2, y1 - 0.5, zp - 0.45, (x2 - x1) / 3.9]);
+      }
+      o.visible = false; return;
+    }
+    // rochers du jeu (dans la mer, sur la terre, dans les grottes) : un panneau penché par rocher → un rocher en volume de
+    // la même taille, posé sur le bord bas du panneau (là où le dessin touche le sol ou l'eau)
+    if (ROCHES[nom] && kit().glb?.[ROCHES[nom][0]]) {
+      const [modele, larg] = ROCHES[nom], p = o.geometry.getAttribute('position');
+      for (let q = 0; q + 6 <= p.count; q += 6) {
+        let x1 = Infinity, x2 = -Infinity, y1 = Infinity, zp = 0;
+        for (let i = q; i < q + 6; i++) { x1 = Math.min(x1, p.getX(i)); x2 = Math.max(x2, p.getX(i)); if (p.getY(i) < y1) { y1 = p.getY(i); zp = p.getZ(i); } }
+        const w = x2 - x1; roches.push([modele, (x1 + x2) / 2, y1 - 0.04, zp - 0.42 * w, w / larg]);
       }
       o.visible = false; return;
     }
@@ -730,6 +745,7 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
     }
   }
   for (const [x, y, z, e] of grandsArbres) pose('Grand_arbre', [cx + x, y, cy + z, hash(x, z, 5) * TAU, e]);
+  for (const [m, x, y, z, e] of roches) pose(m, [cx + x, y, cy + z, (hash(x * 3, z * 3, 7) - 0.5) * 1.2, e * (0.95 + 0.1 * hash(x, z, 8))]);
   // tulipes : quatre grosses touffes par case, couleurs par taches (rose et orange surtout, comme le jeu)
   const TU = ['Tulipes_roses', 'Tulipes_orange', 'Tulipes_roses', 'Tulipes_melange', 'Tulipes_orange', 'Tulipes_rouges', 'Tulipes_violettes', 'Tulipes_jaunes'];
   for (const [x, y, z] of tulipes) {
@@ -744,7 +760,16 @@ export function habiller(carte, M, MB, x0, y0, niv, BLOC = 32) {
   carte.updateWorldMatrix(true, true);
   for (const b of carte.children) if (!b.userData.sol) { const bx = new THREE.Box3().setFromObject(b); if (!bx.isEmpty() && bx.max.y - bx.min.y > 1.4) emprises.push(bx); }
   const dehors = (l, m) => l.filter(([x, , z]) => !emprises.some((b) => x > b.min.x - m && x < b.max.x + m && z > b.min.z - m && z < b.max.z + m));
-  if (emprises.length) for (const nom of Object.keys(tas)) if (!/^Cloture/.test(nom)) tas[nom] = dehors(tas[nom], nom === 'sapin' ? 0.55 : 0.02);
+  if (emprises.length) for (const nom of Object.keys(tas)) if (!/^Cloture/.test(nom) && nom !== 'sapin') tas[nom] = dehors(tas[nom], 0.02);
+  // un sapin près d'un bâtiment : sa jupe (RAYON_SAPIN × échelle) s'arrête au mur ; trop petit, il est retiré
+  if (emprises.length && tas.sapin) tas.sapin = tas.sapin.map((t) => {
+    const [x, , z] = t; let d = Infinity;
+    for (const b of emprises) { const dx = Math.max(b.min.x - x, 0, x - b.max.x), dz = Math.max(b.min.z - z, 0, z - b.max.z); d = Math.min(d, Math.hypot(dx, dz)); }
+    const emax = (d - 0.08) / RAYON_SAPIN;
+    if (t[4] <= emax) return t;
+    if (emax < 0.22) return null;
+    const k = emax / t[4]; return [t[0], t[1], t[2], t[3], t[4] * k, t[5] * k];
+  }).filter(Boolean);
   for (const [nom, l] of Object.entries(tas)) if (K[nom] && l.length) g.add(semis(K[nom].g, K[nom].poser, l));
   if (rebords.length) { const m = new THREE.Mesh(geoRebords(rebords, 0.5)); k.mRoche(m); m.frustumCulled = false; g.add(m); }
   return g;

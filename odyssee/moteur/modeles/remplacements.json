@@ -17,7 +17,7 @@
       "_jeu": "en_fs"
     },
     "2": {
-      "fichier": "hgss/Centre_pokemon.glb",
+      "fichier": "hgss/Centre_mixte.glb",
       "_jeu": "en_pc"
     },
     "3": {
@@ -237,7 +237,7 @@
       "_jeu": "fs"
     },
     "40": {
-      "fichier": "hgss/Centre_pokemon.glb",
+      "fichier": "hgss/Centre_mixte.glb",
       "_jeu": "pc"
     },
     "41": {
@@ -331,7 +331,7 @@
       "_jeu": "kk_bridge"
     },
     "62": {
-      "fichier": "hgss/Centre_pokemon.glb",
+      "fichier": "hgss/Centre_mixte.glb",
       "_jeu": "kk_pc"
     },
     "63": {

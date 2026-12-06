@@ -103,5 +103,8 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 | `Accueil_Safari.glb` | 171 (msg_gtmn ; la porte 185 du jeu est cachée) |
 | `Arche_Safari.glb` | 172 (msg_gtob) |
 | `Etal_bleu_A.glb`, `Etal_rose_A.glb`, `Etal_rose_B.glb`, `Etal_bleu_B.glb` | 173 à 176 (msg_tn01 à tn04) |
+| `Centre_mixte.glb` | 40, 2, 62 (pc, en_pc, kk_pc) : centre Pokémon à la forme du centre moderne, en bois (remplace `Centre_pokemon`) |
+| `Rocher_mer.glb`, `Rocher_mer_petit.glb`, `Rocher_terre.glb` | rochers dessinés des cartes (`sea_rock`, `sea_rock_m`, `rock01`) : posés en volume par remake.js |
+| `Rocher_grotte.glb`, `Stalagmites.glb` | rochers des grottes (`d_rock01`, `d_rock01s`), posés en volume par remake.js |
 
 Réverbères de Kanto (329 à 334) : pied 2,88 m sous l'origine comme le modèle du jeu, et `decalage` [0, 0.5, 0] parce que le fût du jeu est 0,5 m derrière l'origine.
