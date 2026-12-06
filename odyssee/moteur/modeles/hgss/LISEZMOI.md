@@ -42,4 +42,14 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 | `Banc_parasol.glb` | 115 (as_bench, Oliville) |
 | `Voilier.glb` | 119 (as_yacht, port d'Oliville) |
 | `Portique_lumineux.glb` | 303 (cl_stbg, Kanto) |
-| `Reverbere_Jadielle.glb` | 329 (tkwa_sl ; pied 2,88 m sous l'origine, comme le modèle du jeu) |
+| `Reverbere_Jadielle.glb` | 329 (tkwa_sl) |
+| `Reverbere_Safrania.glb` | 330 (ymbk_sl) |
+| `Reverbere_Celadopole.glb` | 332 (tmms_sl) |
+| `Reverbere_Parmanie.glb` | 333 (sktk_sl) |
+| `Reverbere_Argenta.glb` | 334 (nibi_sl) |
+| `Tour_Radio.glb` | 86 (ko_radio, Doublonville) |
+| `Centre_commercial.glb` | 76 (ko_depart, Doublonville) |
+| `Casino.glb` | 79 (ko_game, Doublonville) |
+| `Magasin_velos.glb` | 75 (ko_cycle, Doublonville) |
+
+Réverbères de Kanto (329 à 334) : pied 2,88 m sous l'origine comme le modèle du jeu, et `decalage` [0, 0.5, 0] parce que le fût du jeu est 0,5 m derrière l'origine.
