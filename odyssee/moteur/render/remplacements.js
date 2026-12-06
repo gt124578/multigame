@@ -80,6 +80,8 @@ export class Remplacements {
         const b = new THREE.MeshBasicMaterial({
           map: m.map || null, color: m.color || 0xffffff, vertexColors: !!m.vertexColors,
           transparent: m.transparent, opacity: m.opacity, alphaTest: m.alphaTest || 0, side: m.side,
+          // le dessous d'un socle posé au ras du sol ne se bat plus avec le sol (scintillement) : le sol passe devant
+          polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2,
         });
         if (m.emissiveMap && !m.map) b.map = m.emissiveMap;
         b.name = m.name;

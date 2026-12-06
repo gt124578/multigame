@@ -71,9 +71,11 @@ export class Batiments3D {
       textures.set(cle, t);
       return t;
     };
+    let rang = 0;
     for (const lot of modele.lots) {
       const m = lot.materiau, n = lot.sommets.length;
       if (!n) continue;
+      rang++;
       const pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), col = new Float32Array(n * 3);
       let couleurs = false;
       const L = m.larg || 1, H = m.haut || 1;
@@ -95,6 +97,9 @@ export class Batiments3D {
         transparent: m.alpha < 1 || !!t?.translucide, opacity: m.alpha, alphaTest: t?.aTrous && !t.translucide ? 0.5 : 0,
         depthWrite: !(m.alpha < 1 || t?.translucide),
       });
+      // la DS dessine les lots dans l'ordre et pose les raccords (bords de chemin, dalles…) sur le sol à la même hauteur :
+      // chaque lot passe un cran devant le précédent, sinon deux surfaces confondues scintillent (grottes, chemins)
+      mat.polygonOffset = true; mat.polygonOffsetFactor = 0; mat.polygonOffsetUnits = -2 * rang;
       const mesh = new THREE.Mesh(geo, mat);
       mesh.userData.partage = true;   // géométrie et matériau partagés par toutes les copies : jamais libérés avec un bloc
       if (m.texture === 'h_kage') mesh.renderOrder = -1;   // l'ombre au pied du bâtiment
