@@ -568,6 +568,50 @@
       "fichier": "hgss/Parterre_Ligue.glb",
       "_jeu": "pke_flower"
     },
+    "153": {
+      "fichier": "hgss/Labo_ruines.glb",
+      "_jeu": "ar_study"
+    },
+    "154": {
+      "fichier": "hgss/Sanctuaire_central.glb",
+      "_jeu": "ar_center"
+    },
+    "155": {
+      "fichier": "hgss/Sanctuaire_A.glb",
+      "_jeu": "ar_shrine1"
+    },
+    "156": {
+      "fichier": "hgss/Sanctuaire_B.glb",
+      "_jeu": "ar_shrine2"
+    },
+    "157": {
+      "fichier": "hgss/Sanctuaire_C.glb",
+      "_jeu": "ar_shrine3"
+    },
+    "158": {
+      "fichier": "hgss/Sanctuaire_D.glb",
+      "_jeu": "ar_shrine1_2"
+    },
+    "159": {
+      "fichier": "hgss/Sanctuaire_E.glb",
+      "_jeu": "ar_shrine1_3"
+    },
+    "160": {
+      "fichier": "hgss/Sanctuaire_F.glb",
+      "_jeu": "ar_shrine1_4"
+    },
+    "161": {
+      "fichier": "hgss/Sanctuaire_G.glb",
+      "_jeu": "ar_shrine1_5"
+    },
+    "162": {
+      "fichier": "hgss/Sanctuaire_H.glb",
+      "_jeu": "ar_shrine1_6"
+    },
+    "163": {
+      "fichier": "hgss/Sanctuaire_I.glb",
+      "_jeu": "ar_shrine1_7"
+    },
     "165": {
       "fichier": "hgss/Pension.glb",
       "_jeu": "r34_educate"

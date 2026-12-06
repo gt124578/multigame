@@ -75,5 +75,9 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 | `Statue_Ligue.glb` | 145 (pke_obj01, Plateau Indigo) |
 | `Parterre_Ligue.glb` | 148 (pke_flower ; massifs 15 à 18 m au-dessus de l'origine, comme le modèle du jeu) |
 | `Appareil_photo.glb` | 90 (snap_camera) |
+| `Labo_ruines.glb` | 153 (ar_study, Ruines d'Alpha) |
+| `Sanctuaire_central.glb` | 154 (ar_center) |
+| `Sanctuaire_A.glb` … `Sanctuaire_C.glb` | 155 à 157 (ar_shrine1 à 3) |
+| `Sanctuaire_D.glb` … `Sanctuaire_I.glb` | 158 à 163 (ar_shrine1_2 à 1_7) |
 
 Réverbères de Kanto (329 à 334) : pied 2,88 m sous l'origine comme le modèle du jeu, et `decalage` [0, 0.5, 0] parce que le fût du jeu est 0,5 m derrière l'origine.
