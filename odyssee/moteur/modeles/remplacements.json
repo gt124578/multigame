@@ -414,6 +414,10 @@
       "fichier": "hgss/Terminal_mondial.glb",
       "_jeu": "ko_wifi"
     },
+    "90": {
+      "fichier": "hgss/Appareil_photo.glb",
+      "_jeu": "snap_camera"
+    },
     "93": {
       "fichier": "hgss/Pile_bois.glb",
       "_jeu": "hw_maki"
@@ -536,6 +540,10 @@
       ],
       "_jeu": "ch_h01"
     },
+    "136": {
+      "fichier": "hgss/Arbre_antenne.glb",
+      "_jeu": "antena_tree"
+    },
     "138": {
       "fichier": "hgss/Arene_Acajou.glb",
       "_jeu": "ch_gym"
@@ -544,6 +552,10 @@
       "fichier": "hgss/Arene_Ebenelle.glb",
       "_jeu": "fu_gym"
     },
+    "145": {
+      "fichier": "hgss/Statue_Ligue.glb",
+      "_jeu": "pke_obj01"
+    },
     "146": {
       "fichier": "hgss/Ligue_Pokemon.glb",
       "_jeu": "pke_league"
@@ -551,6 +563,14 @@
     "147": {
       "fichier": "hgss/Arche_Ligue.glb",
       "_jeu": "pke_gate"
+    },
+    "148": {
+      "fichier": "hgss/Parterre_Ligue.glb",
+      "_jeu": "pke_flower"
+    },
+    "165": {
+      "fichier": "hgss/Pension.glb",
+      "_jeu": "r34_educate"
     },
     "167": {
       "fichier": "hgss/Gare_maritime.glb",
@@ -587,6 +607,14 @@
     "227": {
       "fichier": "hgss/Lanterne_Rosalia.glb",
       "_jeu": "en_light"
+    },
+    "234": {
+      "fichier": "hgss/Tronc_mort.glb",
+      "_jeu": "fu_mon"
+    },
+    "235": {
+      "fichier": "hgss/Rocher_Ebenelle.glb",
+      "_jeu": "fu_rock"
     },
     "236": {
       "fichier": "batiments/Maison_parisienne.glb",
@@ -633,6 +661,10 @@
     "248": {
       "fichier": "hgss/Lampadaire_bleu.glb",
       "_jeu": "as_light"
+    },
+    "249": {
+      "fichier": "hgss/Vigie_Acajou.glb",
+      "_jeu": "ch_mihari"
     },
     "250": {
       "fichier": "hgss/Arene_Safrania.glb",
