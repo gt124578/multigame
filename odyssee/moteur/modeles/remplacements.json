@@ -432,6 +432,10 @@
       "fichier": "hgss/Arene_Ebenelle.glb",
       "_jeu": "fu_gym"
     },
+    "146": {
+      "fichier": "hgss/Ligue_Pokemon.glb",
+      "_jeu": "pke_league"
+    },
     "215": {
       "fichier": "batiments/Maison_colombage.glb",
       "echelle": 0.728,
@@ -451,6 +455,10 @@
         0
       ],
       "_jeu": "kbc_h02"
+    },
+    "219": {
+      "fichier": "hgss/Arene_Carmin.glb",
+      "_jeu": "kbc_gym"
     },
     "236": {
       "fichier": "batiments/Maison_parisienne.glb",
@@ -481,6 +489,14 @@
         0
       ],
       "_jeu": "ta_h03"
+    },
+    "245": {
+      "fichier": "hgss/Arene_Celadopole.glb",
+      "_jeu": "ta_gym"
+    },
+    "250": {
+      "fichier": "hgss/Arene_Safrania.glb",
+      "_jeu": "ya_gym"
     },
     "251": {
       "fichier": "batiments/Maison_A.glb",
@@ -582,6 +598,10 @@
       ],
       "_jeu": "si_h01"
     },
+    "284": {
+      "fichier": "hgss/Arene_Azuria.glb",
+      "_jeu": "ha_gym"
+    },
     "292": {
       "fichier": "batiments/Maison_bleue.glb",
       "echelle": 0.745,
@@ -591,6 +611,10 @@
         0
       ],
       "_jeu": "nbc_h01"
+    },
+    "294": {
+      "fichier": "hgss/Arene_Argenta.glb",
+      "_jeu": "nbc_gym"
     },
     "297": {
       "fichier": "batiments/Maison_colombage.glb",
@@ -621,6 +645,10 @@
         0
       ],
       "_jeu": "sk_h03"
+    },
+    "300": {
+      "fichier": "hgss/Arene_Parmanie.glb",
+      "_jeu": "sk_gym"
     },
     "312": {
       "fichier": "batiments/Maison_joueur.glb",
@@ -672,6 +700,10 @@
       ],
       "_jeu": "to_h02"
     },
+    "318": {
+      "fichier": "hgss/Arene_Jadielle.glb",
+      "_jeu": "to_gym"
+    },
     "335": {
       "fichier": "batiments/Maison_bleue.glb",
       "echelle": 0.756,
@@ -705,6 +737,7 @@
     120,
     133,
     135,
+    149,
     150,
     151,
     164,

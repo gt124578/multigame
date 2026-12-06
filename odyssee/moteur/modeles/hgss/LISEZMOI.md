@@ -16,6 +16,14 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 | `Arene_Irisia.glb` | 108 (tn_gym, Irisia) |
 | `Arene_Acajou.glb` | 138 (ch_gym, Acajou) |
 | `Arene_Ebenelle.glb` | 139 (fu_gym, Ebenelle) |
+| `Arene_Carmin.glb` | 219 (kbc_gym, Carmin-sur-Mer) |
+| `Arene_Celadopole.glb` | 245 (ta_gym, Céladopole) |
+| `Arene_Safrania.glb` | 250 (ya_gym, Safrania) |
+| `Arene_Azuria.glb` | 284 (ha_gym, Azuria) |
+| `Arene_Argenta.glb` | 294 (nbc_gym, Argenta) |
+| `Arene_Parmanie.glb` | 300 (sk_gym, Parmanie) |
+| `Arene_Jadielle.glb` | 318 (to_gym, Jadielle) |
+| `Ligue_Pokemon.glb` | 146 (pke_league, Plateau Indigo ; la porte 149 du jeu est cachée) |
 | `Tour_Chetiflor.glb` | 54 (kk_mada) |
 | `Lanterne_pierre.glb` | 55 (kk_tourou) |
 | `Ecole_dresseurs.glb` | 58 (kk_school) |
