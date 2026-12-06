@@ -79,5 +79,13 @@ d'Odyssée : collection « Équivalents 3D / HGSS » du .blend, scripts `ODY_hgs
 | `Sanctuaire_central.glb` | 154 (ar_center) |
 | `Sanctuaire_A.glb` … `Sanctuaire_C.glb` | 155 à 157 (ar_shrine1 à 3) |
 | `Sanctuaire_D.glb` … `Sanctuaire_I.glb` | 158 à 163 (ar_shrine1_2 à 1_7) |
+| `Fan_club.glb` | 217 (kbc_love, Carmin-sur-Mer) |
+| `Bureau_port.glb` | 218 (kbc_port) |
+| `Boutique_lots.glb` | 240 (ta_gift, Céladopole) |
+| `Salle_jeux.glb` | 241 (ta_game) |
+| `Grand_magasin.glb` | 242 (ta_depart) |
+| `Restaurant_Celadopole.glb` | 243 (ta_restaurant) |
+| `Manoir_Celadopole.glb` | 244 (ta_mansion) |
+| `Velos_Azuria.glb` | 278 (ha_cycle) |
 
 Réverbères de Kanto (329 à 334) : pied 2,88 m sous l'origine comme le modèle du jeu, et `decalage` [0, 0.5, 0] parce que le fût du jeu est 0,5 m derrière l'origine.

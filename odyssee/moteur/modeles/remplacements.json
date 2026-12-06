@@ -644,6 +644,14 @@
       ],
       "_jeu": "kbc_h02"
     },
+    "217": {
+      "fichier": "hgss/Fan_club.glb",
+      "_jeu": "kbc_love"
+    },
+    "218": {
+      "fichier": "hgss/Bureau_port.glb",
+      "_jeu": "kbc_port"
+    },
     "219": {
       "fichier": "hgss/Arene_Carmin.glb",
       "_jeu": "kbc_gym"
@@ -689,6 +697,26 @@
         0
       ],
       "_jeu": "ta_h03"
+    },
+    "240": {
+      "fichier": "hgss/Boutique_lots.glb",
+      "_jeu": "ta_gift"
+    },
+    "241": {
+      "fichier": "hgss/Salle_jeux.glb",
+      "_jeu": "ta_game"
+    },
+    "242": {
+      "fichier": "hgss/Grand_magasin.glb",
+      "_jeu": "ta_depart"
+    },
+    "243": {
+      "fichier": "hgss/Restaurant_Celadopole.glb",
+      "_jeu": "ta_restaurant"
+    },
+    "244": {
+      "fichier": "hgss/Manoir_Celadopole.glb",
+      "_jeu": "ta_mansion"
     },
     "245": {
       "fichier": "hgss/Arene_Celadopole.glb",
@@ -793,6 +821,10 @@
         0
       ],
       "_jeu": "ha_h01b"
+    },
+    "278": {
+      "fichier": "hgss/Velos_Azuria.glb",
+      "_jeu": "ha_cycle"
     },
     "279": {
       "fichier": "batiments/Maison_ronde.glb",
