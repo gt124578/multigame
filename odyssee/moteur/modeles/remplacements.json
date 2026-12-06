@@ -167,6 +167,14 @@
         ]
       }
     },
+    "35": {
+      "fichier": "hgss/Poste_garde_NS.glb",
+      "_jeu": "gate_a"
+    },
+    "36": {
+      "fichier": "hgss/Poste_garde_EO.glb",
+      "_jeu": "gate_b"
+    },
     "37": {
       "fichier": "batiments/Maison_colombage.glb",
       "echelle": 0.714,
@@ -208,6 +216,10 @@
       ],
       "_jeu": "kn_h01"
     },
+    "44": {
+      "fichier": "hgss/Arene_Mauville.glb",
+      "_jeu": "kk_gym"
+    },
     "46": {
       "fichier": "batiments/Chaumiere.glb",
       "echelle": 1.0,
@@ -246,6 +258,14 @@
       ],
       "_jeu": "r30_h01"
     },
+    "54": {
+      "fichier": "hgss/Tour_Chetiflor.glb",
+      "_jeu": "kk_mada"
+    },
+    "55": {
+      "fichier": "hgss/Lanterne_pierre.glb",
+      "_jeu": "kk_tourou"
+    },
     "56": {
       "fichier": "batiments/Maison_verte.glb",
       "echelle": 0.854,
@@ -255,6 +275,14 @@
         0
       ],
       "_jeu": "kk_h01"
+    },
+    "58": {
+      "fichier": "hgss/Ecole_dresseurs.glb",
+      "_jeu": "kk_school"
+    },
+    "59": {
+      "fichier": "hgss/Pont_arche.glb",
+      "_jeu": "kk_bridge"
     },
     "62": "batiments/Centre_soins.glb",
     "63": {
@@ -622,6 +650,7 @@
     13,
     14,
     15,
+    16,
     17,
     24,
     25,
@@ -643,12 +672,14 @@
     151,
     164,
     166,
+    220,
     221,
     222,
     225,
     259,
     260,
     261,
+    269,
     273,
     274,
     286,
