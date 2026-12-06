@@ -32,6 +32,18 @@
       "fichier": "hgss/Arene_Rosalia.glb",
       "_jeu": "en_gym"
     },
+    "6": {
+      "fichier": "hgss/Maison_Rosalia.glb",
+      "_jeu": "en_sekia"
+    },
+    "8": {
+      "fichier": "hgss/Tour_Cendree.glb",
+      "_jeu": "en_yake"
+    },
+    "10": {
+      "fichier": "hgss/Theatre_Rosalia.glb",
+      "_jeu": "en_kabu"
+    },
     "11": {
       "fichier": "batiments/Chaumiere.glb",
       "echelle": 0.943,
@@ -332,6 +344,14 @@
       "fichier": "hgss/Centre_commercial.glb",
       "_jeu": "ko_depart"
     },
+    "77": {
+      "fichier": "hgss/Fleuriste.glb",
+      "_jeu": "ko_flower"
+    },
+    "78": {
+      "fichier": "hgss/Fontaine.glb",
+      "_jeu": "ko_funsui"
+    },
     "79": {
       "fichier": "hgss/Casino.glb",
       "_jeu": "ko_game"
@@ -373,6 +393,18 @@
     "86": {
       "fichier": "hgss/Tour_Radio.glb",
       "_jeu": "ko_radio"
+    },
+    "87": {
+      "fichier": "hgss/Tente_violette.glb",
+      "_jeu": "ko_seimei"
+    },
+    "88": {
+      "fichier": "hgss/Gare_Doublonville.glb",
+      "_jeu": "ko_station"
+    },
+    "89": {
+      "fichier": "hgss/Terminal_mondial.glb",
+      "_jeu": "ko_wifi"
     },
     "95": {
       "fichier": "hgss/Lampadaire_bleu.glb",
