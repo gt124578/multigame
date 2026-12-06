@@ -118,6 +118,9 @@ function lireListe(L, o, taille, pile, mCourante, sortie) {
         case 0x14: m = pile[P(0) & 31] || m; break;
         case 0x1b: { const sx = fx(L.s32(o)), sy = fx(L.s32(o + 4)), sz = fx(L.s32(o + 8)); m = mult(m, [sx, 0, 0, 0, sy, 0, 0, 0, sz, 0, 0, 0]); break; }
         case 0x20: { const w = P(0); col = [(w & 31) / 31, ((w >> 5) & 31) / 31, ((w >> 10) & 31) / 31]; break; }
+        // normale : la DS calcule alors la couleur du sommet par l'éclairage (elle remplace la couleur donnée avant) ; on
+        // la prend pleine (blanc), sinon une couleur à zéro laissée là rend la face noire (pierres des Ruines d'Alpha)
+        case 0x21: col = null; break;
         case 0x22: { const w = P(0); st = [s16(w & 0xffff) / 16, s16(w >>> 16) / 16]; break; }
         case 0x23: { const a = P(0), b = P(1); v = [fx(s16(a & 0xffff)), fx(s16(a >>> 16)), fx(s16(b & 0xffff))]; sommet(); break; }
         case 0x24: { const a = P(0); v = [s10(a & 1023) / 64, s10((a >> 10) & 1023) / 64, s10((a >> 20) & 1023) / 64]; sommet(); break; }
